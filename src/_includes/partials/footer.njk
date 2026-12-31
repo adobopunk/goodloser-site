@@ -1,0 +1,15 @@
+<footer class="gh-foot gh-outer">
+    <div class="gh-foot-inner gh-inner">
+        <nav class="gh-foot-menu">
+            <ul class="nav">
+                {%- for item in site.social %}
+                <li class="nav-{{ item.network }}"><a class="gh-foot-social" href="{{ item.url }}" aria-label="{{ item.label }}" title="{{ item.label }}" target="_blank" rel="noopener me">{% include "icons/" + item.network + ".svg" %}</a></li>
+                {%- endfor %}
+            </ul>
+        </nav>
+
+        <div class="gh-copyright">
+            {{ site.footer_text }} &copy; {{ "" | year }}
+        </div>
+    </div>
+</footer>

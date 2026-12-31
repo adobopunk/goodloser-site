@@ -1,0 +1,116 @@
+{#- Every page. Page data used here:
+    lang         "es" on Spanish pages (else English)
+    title        page title (homepages leave it out)
+    alt_en/alt_es  hreflang URLs (homepages and tag pages set these; posts
+                 and pages get them from their translation)
+    body_class   extra <body> classes
+-#}
+{%- set isEs = lang == "es" -%}
+{%- if page.inputPath.includes("/posts/") or page.inputPath.includes("/pages/") -%}
+    {%- set pair = collections.all | itemFor(page.inputPath) | translation(collections) -%}
+    {%- if isEs -%}
+        {%- set alt_es = page.url -%}
+        {%- set alt_en = pair.url if pair else undefined -%}
+    {%- else -%}
+        {%- set alt_en = page.url -%}
+        {%- set alt_es = pair.url if pair else undefined -%}
+    {%- endif -%}
+{%- endif -%}
+{%- set pageTitle = (meta_title or title) + " - " + site.title if title else site.title -%}
+{%- set pageDescription = meta_description or (description if description else (site.description_es if isEs else site.description)) -%}
+<!DOCTYPE html>
+<html lang="{{ 'es' if isEs else 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}">
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/es/rss/' if isEs else '/rss/' }}">
+
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:type" content="{{ 'article' if video else 'website' }}">
+    <meta property="og:title" content="{{ meta_title or title or site.title }}">
+    <meta property="og:description" content="{{ pageDescription }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    {%- if feature_image %}
+    <meta property="og:image" content="{{ site.url }}{{ feature_image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {%- endif %}
+
+    <link rel="stylesheet" href="/assets/css/cards.css">
+    <link rel="stylesheet" href="/assets/css/screen.css">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=fira-sans:400,500,600|nunito:400,600,700">
+    <style>
+        :root {
+            --background-color: #ffffff;
+            --ghost-accent-color: #214181;
+            --gh-font-heading: Fira Sans;
+            --gh-font-body: Nunito;
+        }
+    </style>
+
+    <script>
+        /* Text colour from the background colour's contrast, then "dim the
+           lights" before first paint so night mode doesn't flash light: a
+           saved choice from the toggle wins, otherwise the system setting. */
+        (function () {
+            var hex = getComputedStyle(document.documentElement).getPropertyValue('--background-color').trim().slice(1);
+            var r = parseInt(hex.substr(0, 2), 16), g = parseInt(hex.substr(2, 2), 16), b = parseInt(hex.substr(4, 2), 16);
+            var textColor = ((r * 299) + (g * 587) + (b * 114)) / 1000 >= 128 ? 'dark' : 'light';
+            document.documentElement.className = 'has-' + textColor + '-text';
+            document.documentElement.dataset.baseText = 'has-' + textColor + '-text';
+            var saved = null;
+            try { saved = localStorage.getItem('gh-dim'); } catch (e) {}
+            var dim = saved !== null
+                ? saved === '1'
+                : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (dim) document.documentElement.className = 'has-light-text is-dim';
+        })();
+    </script>
+
+    {%- if alt_en %}
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ alt_en }}">
+    {%- endif %}
+    {%- if alt_es %}
+    <link rel="alternate" hreflang="es" href="{{ site.url }}{{ alt_es }}">
+    {%- endif %}
+
+    <script>
+        /* Spanish readers go straight to the Spanish version of a page when
+           there is one (the hreflang link above). "Spanish reader" = picked ES
+           with the language switch, or - until they pick either - a browser
+           whose first preferred language is Spanish. Picking EN stops it.
+           Only ever switches English -> Spanish, so a shared Spanish link
+           always opens as sent. Runs before first paint. */
+        (function () {
+            if (/^es/i.test(document.documentElement.lang)) return;
+            var saved = null;
+            try { saved = localStorage.getItem('gh-lang'); } catch (e) {}
+            var languages = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+            var prefersSpanish = saved ? saved === 'es' : /^es\b/i.test(languages[0] || '');
+            if (!prefersSpanish) return;
+            var spanish = document.querySelector('link[rel="alternate"][hreflang="es"]');
+            var path = spanish ? new URL(spanish.href).pathname : null;
+            if (path && path !== location.pathname) {
+                location.replace(path + location.search + location.hash);
+            }
+        })();
+    </script>
+</head>
+
+<body class="{{ body_class }} gh-font-heading-fira-sans gh-font-body-nunito is-font-serif">
+<div class="gh-site">
+
+    {% include "partials/navbar.njk" %}
+
+    {{ content | safe }}
+
+    {% include "partials/footer.njk" %}
+
+</div>
+
+<script src="/assets/built/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+---
+layout: base.njk
+body_class: post-template
+---
+{%- set isEs = lang == "es" -%}
+{%- set primary = tags[0] | category(categories) if tags and tags.length else undefined -%}
+<main class="gh-main">
+    <article class="gh-article post">
+
+        <header class="gh-article-header gh-canvas">
+            <span class="gh-article-meta">
+                {%- if primary -%}
+                <a class="gh-article-meta-tag" href="{{ '/es' if isEs else '' }}/tag/{{ primary.slug }}/">{{ primary.name_es if isEs else primary.name }}</a>
+                {%- endif -%}
+            </span>
+
+            <h1 class="gh-article-title">{{ title }}</h1>
+
+            {%- if excerpt %}
+            <p class="gh-article-excerpt">{{ excerpt }}</p>
+            {%- endif %}
+        </header>
+
+        <section class="gh-content gh-canvas">
+            {%- if video %}
+            <div class="gl-video">
+                <iframe src="{{ video }}?autoplay=false&amp;loop=false&amp;muted=false&amp;preload=false&amp;responsive=true{% if isEs %}&amp;captions=es{% endif %}" title="{{ title }}" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;" allowfullscreen></iframe>
+            </div>
+            {%- endif %}
+            {{ content | safe }}
+        </section>
+
+        <div class="gh-canvas">
+            <div class="gh-meta-share">
+                <button type="button" class="gh-button-share" data-share data-url="{{ site.url }}{{ page.url }}"><span data-es="Compartir">Share</span> {% include "icons/share.svg" %}</button>
+            </div>
+        </div>
+
+    </article>
+    {% include "partials/signup.njk" %}
+</main>

@@ -1,0 +1,4 @@
+[
+  { "lang": "en", "path": "/rss/", "home": "/" },
+  { "lang": "es", "path": "/es/rss/", "home": "/es/" }
+]

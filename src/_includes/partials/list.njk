@@ -1,0 +1,16 @@
+{#- Chronological feed: stacked rows of thumbnail + headline and opening
+    text. Set `posts` before including. When `paged` is set (homepages),
+    later pages come in through the Load more button (pagination.js reads
+    the <link rel="next"> that the page template adds). -#}
+<div class="gh-list stack gh-outer">
+    <div class="gh-list-inner gh-inner">
+        <div class="gh-list-feed gh-feed">
+            {%- for post in posts %}
+                {% include "partials/list-item.njk" %}
+            {%- endfor %}
+        </div>
+        {%- if paged %}
+        <button class="gh-loadmore" type="button" data-es="Cargar más">Load more</button>
+        {%- endif %}
+    </div>
+</div>

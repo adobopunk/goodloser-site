@@ -1,0 +1,122 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/api/videos/*"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/*/index.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+
+# ---- Old Ghost addresses ----------------------------------------------
+# Same URLs as Ghost for posts, pages, tags and homepages. These cover what
+# Ghost had that this site doesn't.
+
+# The bare domain goes to www (the Ghost site's main address).
+[[redirects]]
+  from = "https://goodloser.me/*"
+  to = "https://www.goodloser.me/:splat"
+  status = 301
+  force = true
+
+# Members/donors posts and categories that no longer exist.
+[[redirects]]
+  from = "/tag/donors/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/tag/members/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/tag/news/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/tag/one-on-one/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/es/tag/donors/*"
+  to = "/es/"
+  status = 301
+[[redirects]]
+  from = "/es/tag/members/*"
+  to = "/es/"
+  status = 301
+[[redirects]]
+  from = "/es/tag/news/*"
+  to = "/es/"
+  status = 301
+[[redirects]]
+  from = "/es/tag/one-on-one/*"
+  to = "/es/"
+  status = 301
+[[redirects]]
+  from = "/extended-interview-good-loser-goes-one-on-one-with-john-duresky/"
+  to = "/good-loser-goes-one-on-one-with-john-duresky/"
+  status = 301
+[[redirects]]
+  from = "/es/extended-interview-good-loser-goes-one-on-one-with-john-duresky-es/"
+  to = "/es/good-loser-goes-one-on-one-with-john-duresky-es/"
+  status = 301
+[[redirects]]
+  from = "/combat-sports-and-americana-with-jeff-shaw/"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/es/combat-sports-and-americana-with-jeff-shaw-es/"
+  to = "/es/"
+  status = 301
+[[redirects]]
+  from = "/behind-the-scenes-at-good-loser/"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/es/behind-the-scenes-at-good-loser-es/"
+  to = "/es/"
+  status = 301
+
+# Ghost-only addresses.
+[[redirects]]
+  from = "/author/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/custom-tags-config/"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/ghost/*"
+  to = "/admin/"
+  status = 302
+[[redirects]]
+  from = "/rss"
+  to = "/rss/index.xml"
+  status = 200
+[[redirects]]
+  from = "/rss/"
+  to = "/rss/index.xml"
+  status = 200
+[[redirects]]
+  from = "/es/rss/"
+  to = "/es/rss/index.xml"
+  status = 200
+[[redirects]]
+  from = "/sitemap-*"
+  to = "/sitemap.xml"
+  status = 301

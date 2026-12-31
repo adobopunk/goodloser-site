@@ -1,0 +1,28 @@
+{
+  "title": "Good Loser Media",
+  "url": "https://www.goodloser.me",
+  "description": "Media about the people, institutions and forces shaping our lives. We challenge entrenched power and help make change possible.",
+  "description_es": "Medios sobre las personas, las instituciones y las fuerzas que moldean nuestras vidas. Desafiamos el poder establecido y ayudamos a que el cambio sea posible.",
+  "footer_text": "Good Loser",
+  "contact_email": "connect@goodloser.me",
+  "signal_url": "https://signal.me/#eu/cvHYfOscsiNK3OK59Dkskvd0_pZPEOhaNAC8iu-xNSX4VH-5AadAnIdskA14k3m8",
+  "proton_email": "goodlosermedia@proton.me",
+  "pgp_fingerprint": "4DB7 6D35 600F 6D99 4D5F  EC00 14AF B72C AEF6 6377",
+  "signup": {
+    "enabled": false,
+    "form_action": "",
+    "text": "Get new stories and updates from Good Loser Media, straight to your inbox.",
+    "text_es": "Recibe nuevas historias y novedades de Good Loser Media directamente en tu correo."
+  },
+  "navigation": [
+    { "label": "About", "label_es": "Acerca de", "url": "/about/", "url_es": "/about-es/" },
+    { "label": "Contact", "label_es": "Contacto", "url": "/contact/", "url_es": "/contact-es/" }
+  ],
+  "social": [
+    { "network": "bluesky", "label": "Bluesky", "url": "https://bsky.app/profile/goodloser.me" },
+    { "network": "instagram", "label": "Instagram", "url": "https://www.instagram.com/goodloser.me/" },
+    { "network": "tiktok", "label": "TikTok", "url": "https://www.tiktok.com/@goodloser.me" },
+    { "network": "facebook", "label": "Facebook", "url": "https://www.facebook.com/goodloser.me/" },
+    { "network": "youtube", "label": "YouTube", "url": "https://www.youtube.com/@goodlosermedia" }
+  ]
+}

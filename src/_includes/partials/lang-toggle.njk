@@ -1,0 +1,8 @@
+{#- English/Spanish switch. The href is the other language's homepage;
+    language.js points it at this page's translation when it has one (from
+    the hreflang links in the layout). -#}
+{%- if lang == "es" -%}
+<a class="gh-lang-toggle" href="/" hreflang="en" lang="en" aria-label="Read in English" title="Read in English" data-lang-toggle="en">EN</a>
+{%- else -%}
+<a class="gh-lang-toggle" href="/es/" hreflang="es" lang="es" aria-label="Leer en español" title="Leer en español" data-lang-toggle="es">ES</a>
+{%- endif -%}

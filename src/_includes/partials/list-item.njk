@@ -1,0 +1,25 @@
+{%- set itemEs = post.data.lang == "es" -%}
+<article class="gh-list-item post{% for t in post.data.tags %} tag-{{ t }}{% endfor %}">
+    <div class="gh-list-item-inner">
+        {%- if post.data.feature_image %}
+        <figure class="gh-list-item-image">
+            {#- Same destination as the title; skipped by keyboards and screen readers. #}
+            <a class="gh-list-item-image-link" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ post.data.feature_image }}" alt="{{ post.data.feature_image_alt or post.data.title }}" loading="lazy" decoding="async">
+            </a>
+        </figure>
+        {%- endif %}
+        <div class="gh-list-item-content">
+            {%- set primary = post.data.tags[0] | category(categories) if post.data.tags and post.data.tags.length else undefined %}
+            {%- if primary %}
+            <a class="gh-list-item-primary-tag" href="{{ '/es' if itemEs else '' }}/tag/{{ primary.slug }}/">{{ primary.name_es if itemEs else primary.name }}</a>
+            {%- endif %}
+
+            <h3 class="gh-list-item-title"><a class="gh-list-item-link" href="{{ post.url }}">{{ post.data.title }}</a></h3>
+
+            <p class="gh-list-item-excerpt">{{ post | excerpt(70) }}</p>
+
+            <a class="gh-visit-pill" href="{{ post.url }}" data-es="Ver página">Visit Page</a>
+        </div>
+    </div>
+</article>

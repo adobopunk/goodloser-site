@@ -1,0 +1,38 @@
+{#- Tag-page player with a thumbnail rail (assets/js/video-playlists.js),
+    fed by /api/videos/{category}.json. Set `category` (a tag slug) before
+    including. Never autoplays. On Spanish pages, titles, text and links
+    come from the translations and captions switch to Spanish. -#}
+{%- set isEs = lang == "es" -%}
+<section class="gh-vp" data-api-url="/api/videos" data-category="{{ category }}" hidden>
+    <template data-excerpts>
+        {%- for post in collections.postsEn | withTag(category) %}{% if post.data.video %}
+            {%- if isEs %}
+                {%- set es = post | translation(collections) %}
+                {%- if es %}<p data-slug="{{ post.fileSlug }}-es" data-url="{{ es.url }}" data-title="{{ es.data.title }}">{{ es | excerpt(60) }}</p>{% endif %}
+            {%- else %}
+                <p data-slug="{{ post.fileSlug }}">{{ post | excerpt(60) }}</p>
+            {%- endif %}
+        {%- endif %}{% endfor %}
+    </template>
+
+    <div class="gh-vp-inner">
+        <div class="gh-vp-main">
+            <div class="gh-vp-meta" data-meta></div>
+
+            <div class="gh-vp-player">
+                <div class="gh-vp-player-frame" data-player></div>
+            </div>
+        </div>
+
+        <div class="gh-vp-rail" data-rail>
+            {#- Arrows only show for mouse/trackpad users (see screen.css). #}
+            <button type="button" class="gh-vp-arrow gh-vp-arrow-prev" aria-label="Previous videos" data-es-label="Videos anteriores" data-rail-prev disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="gh-vp-rail-list" data-rail-list></div>
+            <button type="button" class="gh-vp-arrow gh-vp-arrow-next" aria-label="More videos" data-es-label="Más videos" data-rail-next disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+    </div>
+</section>

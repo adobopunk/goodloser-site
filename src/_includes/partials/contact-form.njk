@@ -1,0 +1,29 @@
+{#- Contact form, handled by Netlify Forms: Netlify finds the form in the
+    built HTML at deploy time (data-netlify) and emails submissions to the
+    addresses set under Site configuration > Notifications > Form
+    submission notifications. The "website" field is a honeypot for bots.
+    assets/js/contact.js sends it without leaving the page. -#}
+{%- set isEs = lang == "es" -%}
+<form class="gh-contact" name="contact" method="POST" action="{{ '/contact-es/' if isEs else '/contact/' }}?sent=1" data-netlify="true" netlify-honeypot="website" data-contact data-email="{{ site.contact_email }}" novalidate>
+    <input type="hidden" name="form-name" value="contact">
+    <input type="hidden" name="language" value="{{ 'es' if isEs else 'en' }}">
+    <div class="gh-contact-row">
+        <div class="gh-contact-field">
+            <label for="gh-contact-name">{{ "Nombre" if isEs else "Name" }}</label>
+            <input id="gh-contact-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="gh-contact-field">
+            <label for="gh-contact-email">{{ "Correo electrónico" if isEs else "Email" }}</label>
+            <input id="gh-contact-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        </div>
+    </div>
+    <div class="gh-contact-field">
+        <label for="gh-contact-message">{{ "Mensaje" if isEs else "Message" }}</label>
+        <textarea id="gh-contact-message" name="message" rows="6" maxlength="5000" required></textarea>
+    </div>
+    <div class="gh-contact-trap" aria-hidden="true">
+        <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <button class="gh-btn gh-primary-btn gh-contact-submit" type="submit">{{ "Enviar mensaje" if isEs else "Send message" }}</button>
+    <p class="gh-contact-status" role="status" aria-live="polite" hidden></p>
+</form>

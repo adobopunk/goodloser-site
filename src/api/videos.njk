@@ -1,0 +1,19 @@
+---
+pagination:
+  data: playlists
+  size: 1
+  alias: playlist
+permalink: "/api/videos/{{ playlist }}.json"
+eleventyExcludeFromCollections: true
+---
+{#- One playlist per file: "featured" (posts marked featured, for the
+    homepage banner) and one per category (tag-page players). English posts
+    only; the pages map each video to its Spanish post themselves. -#}
+{%- if playlist == "featured" -%}
+    {%- set list = [] -%}
+    {%- for p in collections.postsEn %}{% if p.data.featured %}{% set list = (list.push(p), list) %}{% endif %}{% endfor -%}
+{%- else -%}
+    {%- set list = collections.postsEn | withTag(playlist) -%}
+{%- endif -%}
+{%- set items = list | videoItems -%}
+{{ { items: items, page: 1, limit: items.length, total: items.length, hasMore: false } | json | safe }}

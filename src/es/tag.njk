@@ -1,0 +1,30 @@
+---
+layout: base.njk
+body_class: tag-template
+lang: es
+pagination:
+  data: categories
+  size: 1
+  alias: cat
+permalink: "/es/tag/{{ cat.slug }}/"
+eleventyComputed:
+  title: "{{ cat.name_es }}"
+  alt_en: "/tag/{{ cat.slug }}/"
+  alt_es: "/es/tag/{{ cat.slug }}/"
+---
+{#- Spanish archive: only the Spanish translations, under the Spanish name. #}
+{%- set posts = collections.postsEs | withTag(cat.slug) %}
+<main class="gh-main gh-outer">
+    <div class="gh-inner">
+        <section class="gh-archive gh-outer">
+            <div class="gh-archive-inner gh-inner">
+                <header class="gh-archive-header">
+                    <h1 class="gh-archive-title">{{ cat.name_es }}</h1>
+                </header>
+            </div>
+        </section>
+        {%- set category = cat.slug %}
+        {% include "partials/video-playlist.njk" %}
+        {% include "partials/list.njk" %}
+    </div>
+</main>

@@ -1,0 +1,4595 @@
+/* Good Loser site styles. Ghost's shared theme CSS (MIT, Ghost Foundation)
+   inlined from @tryghost/shared-theme-assets 2.6.1, followed by the Good
+   Loser theme's own rules (formerly taste-theme-v5/assets/css/screen.css). */
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/screen.css ---- */
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/reset.css ---- */
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Remove default margin */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+    margin: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role="list"],
+ol[role="list"] {
+    list-style: none;
+}
+
+/* Set core root defaults */
+html:focus-within {
+    scroll-behavior: smooth;
+}
+
+/* Set core body defaults */
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    text-rendering: optimizespeed;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+    text-decoration-skip-ink: auto;
+}
+
+/* Make images easier to work with */
+img,
+picture {
+    display: block;
+    max-width: 100%;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* Remove all animations and transitions for people that prefer not to see them */
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/global.css ---- */
+:root {
+    --color-primary-text: var(--color-darker-gray);
+    --color-secondary-text-dark: rgba(0, 0, 0, 0.4);
+    --color-secondary-text-light: rgba(255, 255, 255, 0.64);
+    --color-secondary-text: var(--color-secondary-text-dark);
+    --color-white: #fff;
+    --color-lighter-gray: #f6f6f6;
+    --color-light-gray: #e6e6e6;
+    --color-mid-gray: #ccc;
+    --color-dark-gray: #444;
+    --color-darker-gray: #15171a;
+    --color-black: #000;
+    --color-border: rgba(0, 0, 0, 0.08);
+    --font-sans: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
+    --font-serif: Georgia, serif;
+    --font-mono: Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace;
+    --gap: clamp(2rem, 1.82vw + 1.27rem, 3.6rem);
+    --head-nav-gap: 28px;
+    --header-spacing: 80px;
+}
+
+:root.has-light-text {
+    --color-secondary-text: var(--color-secondary-text-light);
+    --color-lighter-gray: rgba(0, 0, 0, 0.1);
+    --color-darker-gray: #fff;
+    --color-border: rgba(255, 255, 255, 0.2);
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: var(--color-primary-text);
+    background-color: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    height: auto;
+}
+
+a {
+    color: var(--color-darker-gray);
+    text-decoration: none;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+sub, sup {
+    line-height: 1;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--gh-font-heading, var(--font-sans));
+    line-height: 1.2;
+    color: var(--color-darker-gray);
+    letter-spacing: -0.01em;
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/layout.css ---- */
+.gh-site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.gh-main {
+    flex-grow: 1;
+}
+
+.gh-outer {
+    padding-right: var(--gap);
+    padding-left: var(--gap);
+}
+
+.gh-outer .gh-outer {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.gh-inner {
+    width: 100%;
+    max-width: var(--container-width, 1200px);
+    margin: 0 auto;
+}
+
+.gh-inner .gh-inner {
+    max-width: unset;
+    margin: unset;
+}
+
+/* Canvas creates a multi-column, centered grid which the post
+is laid out on top of. Canvas just defines the grid, we don't
+use it for applying any other styles. */
+
+.gh-canvas,
+.kg-width-full.kg-content-wide {
+    --main: min(var(--content-width, 720px), 100% - var(--gap) * 2);
+    --wide: minmax(0, calc((var(--container-width, 1200px) - var(--content-width, 720px)) / 2));
+    --full: minmax(var(--gap), 1fr);
+
+    display: grid;
+    grid-template-columns:
+        [full-start] var(--full)
+        [wide-start] var(--wide)
+        [main-start] var(--main) [main-end]
+        var(--wide) [wide-end]
+        var(--full) [full-end];
+}
+
+.gh-canvas > * {
+    grid-column: main;
+}
+
+.kg-width-wide,
+.kg-content-wide > div {
+    grid-column: wide;
+}
+
+.kg-width-full {
+    grid-column: full;
+}
+
+.kg-width-full img {
+    width: 100%;
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/button.css ---- */
+.gh-btn {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    justify-content: center;
+    padding: calc(0.75em * var(--multiplier, 1)) calc(1.15em * var(--multiplier, 1));
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-white);
+    letter-spacing: inherit;
+    cursor: pointer;
+    background-color: var(--color-darker-gray);
+    border: 0;
+    border-radius: 100px;
+}
+
+.gh-btn:hover {
+    opacity: 0.95;
+}
+
+.gh-post-upgrade-cta .gh-btn {
+    line-height: inherit;
+}
+
+.gh-primary-btn {
+    background-color: var(--ghost-accent-color);
+}
+
+.gh-outline-btn {
+    color: var(--color-darker-gray);
+    text-decoration: none;
+    background-color: transparent;
+    border: 1px solid var(--color-light-gray);
+}
+
+.gh-outline-btn:hover {
+    border-color: var(--color-mid-gray);
+    opacity: 1;
+}
+
+.gh-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--color-darker-gray);
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    outline: none;
+}
+
+.gh-icon-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.gh-text-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    color: var(--color-darker-gray);
+    letter-spacing: inherit;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    outline: none;
+    will-change: opacity;
+}
+
+.gh-text-btn:hover {
+    opacity: 0.8;
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/lightbox.css ---- */
+.pswp {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3999999;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    -ms-touch-action: none;
+    touch-action: none;
+    outline: none;
+    backface-visibility: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+.pswp img {
+    max-width: none;
+}
+
+.pswp--animate_opacity {
+    opacity: 0.001;
+    transition: opacity 333ms cubic-bezier(0.4, 0, 0.22, 1);
+    will-change: opacity;
+}
+
+.pswp--open {
+    display: block;
+}
+
+.pswp--zoom-allowed .pswp__img {
+    cursor: zoom-in;
+}
+
+.pswp--zoomed-in .pswp__img {
+    cursor: grab;
+}
+
+.pswp--dragging .pswp__img {
+    cursor: grabbing;
+}
+
+.pswp__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    opacity: 0;
+    transition: opacity 333ms cubic-bezier(0.4, 0, 0.22, 1);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: opacity;
+}
+
+.pswp__scroll-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.pswp__container,
+.pswp__zoom-wrap {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    touch-action: none;
+    backface-visibility: hidden;
+}
+
+.pswp__container,
+.pswp__img {
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+.pswp__zoom-wrap {
+    position: absolute;
+    width: 100%;
+    transition: transform 333ms cubic-bezier(0.4, 0, 0.22, 1);
+    transform-origin: left top;
+}
+
+.pswp--animated-in .pswp__bg,
+.pswp--animated-in .pswp__zoom-wrap {
+    transition: none;
+}
+
+.pswp__item {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+.pswp__img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: auto;
+    height: auto;
+}
+
+.pswp__img--placeholder {
+    backface-visibility: hidden;
+}
+
+.pswp__img--placeholder--blank {
+    background: var(--color-black);
+}
+
+.pswp--ie .pswp__img {
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: auto !important;
+}
+
+.pswp__error-msg {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    margin-top: -8px;
+    font-size: 14px;
+    line-height: 16px;
+    color: var(--color-secondary-text);
+    text-align: center;
+}
+
+.pswp__error-msg a {
+    color: var(--color-secondary-text);
+    text-decoration: underline;
+}
+
+.pswp__button {
+    position: relative;
+    display: block;
+    float: right;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    appearance: none;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    transition: opacity 0.2s;
+}
+
+.pswp__button:focus,
+.pswp__button:hover {
+    opacity: 1;
+}
+
+.pswp__button:active {
+    outline: none;
+    opacity: 0.9;
+}
+
+.pswp__button::-moz-focus-inner {
+    padding: 0;
+    border: 0;
+}
+
+.pswp__ui--over-close .pswp__button--close {
+    opacity: 1;
+}
+
+.pswp__button,
+.pswp__button--arrow--left::before,
+.pswp__button--arrow--right::before {
+    width: 44px;
+    height: 44px;
+    background: url("../images/default-skin.png") 0 0 no-repeat;
+    background-size: 264px 88px;
+}
+
+@media (-webkit-min-device-pixel-ratio: 1.1), (-webkit-min-device-pixel-ratio: 1.09375), (min-resolution: 105dpi), (min-resolution: 1.1dppx) {
+    .pswp--svg .pswp__button,
+    .pswp--svg .pswp__button--arrow--left::before,
+    .pswp--svg .pswp__button--arrow--right::before {
+        background-image: url("../images/default-skin.svg");
+    }
+
+    .pswp--svg .pswp__button--arrow--left,
+    .pswp--svg .pswp__button--arrow--right {
+        background: none;
+    }
+}
+
+.pswp__button--close {
+    background-position: 0 -44px;
+}
+
+.pswp__button--share {
+    background-position: -44px -44px;
+}
+
+.pswp__button--fs {
+    display: none;
+}
+
+.pswp--supports-fs .pswp__button--fs {
+    display: block;
+}
+
+.pswp--fs .pswp__button--fs {
+    background-position: -44px 0;
+}
+
+.pswp__button--zoom {
+    display: none;
+    background-position: -88px 0;
+}
+
+.pswp--zoom-allowed .pswp__button--zoom {
+    display: block;
+}
+
+.pswp--zoomed-in .pswp__button--zoom {
+    background-position: -132px 0;
+}
+
+.pswp--touch .pswp__button--arrow--left,
+.pswp--touch .pswp__button--arrow--right {
+    visibility: hidden;
+}
+
+.pswp__button--arrow--left,
+.pswp__button--arrow--right {
+    position: absolute;
+    top: 50%;
+    width: 70px;
+    height: 100px;
+    margin-top: -50px;
+    background: none;
+}
+
+.pswp__button--arrow--left {
+    left: 0;
+}
+
+.pswp__button--arrow--right {
+    right: 0;
+}
+
+.pswp__button--arrow--left::before,
+.pswp__button--arrow--right::before {
+    position: absolute;
+    top: 35px;
+    width: 32px;
+    height: 30px;
+    content: "";
+}
+
+.pswp__button--arrow--left::before {
+    left: 6px;
+    background-position: -138px -44px;
+}
+
+.pswp__button--arrow--right::before {
+    right: 6px;
+    background-position: -94px -44px;
+}
+
+.pswp__counter {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 44px;
+    padding: 0 15px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 44px;
+    color: var(--color-white);
+    user-select: none;
+}
+
+.pswp__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 44px;
+}
+
+.pswp__caption__center {
+    max-width: 420px;
+    padding: 25px 15px 30px;
+    margin: 0 auto;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--color-white);
+    text-align: center;
+}
+
+.pswp__caption__center .post-caption-title {
+    margin-bottom: 7px;
+    font-size: 15px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.pswp__caption__center .post-caption-meta-item + .post-caption-meta-item::before {
+    padding: 0 4px;
+    content: "\02022";
+}
+
+.pswp__caption--empty {
+    display: none;
+}
+
+.pswp__caption--fake {
+    visibility: hidden;
+}
+
+.pswp__preloader {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+    direction: ltr;
+    will-change: opacity;
+}
+
+.pswp__preloader__icn {
+    width: 20px;
+    height: 20px;
+    margin: 12px;
+}
+
+.pswp__preloader--active {
+    opacity: 1;
+}
+
+.pswp__preloader--active .pswp__preloader__icn {
+    background: url("../images/preloader.gif") 0 0 no-repeat;
+}
+
+.pswp--css_animation .pswp__preloader--active {
+    opacity: 1;
+}
+
+.pswp--css_animation .pswp__preloader--active .pswp__preloader__icn {
+    animation: clockwise 500ms linear infinite;
+}
+
+.pswp--css_animation .pswp__preloader--active .pswp__preloader__donut {
+    animation: donut-rotate 1000ms cubic-bezier(0.4, 0, 0.22, 1) infinite;
+}
+
+.pswp--css_animation .pswp__preloader__icn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    background: none;
+    opacity: 0.75;
+}
+
+.pswp--css_animation .pswp__preloader__cut {
+    position: relative;
+    width: 7px;
+    height: 14px;
+    overflow: hidden;
+}
+
+.pswp--css_animation .pswp__preloader__donut {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    background: none;
+    border: 2px solid var(--color-white);
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    border-radius: 50%;
+}
+
+@media screen and (max-width: 1024px) {
+    .pswp__preloader {
+        position: relative;
+        top: auto;
+        left: auto;
+        float: right;
+        margin: 0;
+    }
+}
+
+@keyframes clockwise {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes donut-rotate {
+    0% {
+        transform: rotate(0);
+    }
+
+    50% {
+        transform: rotate(-140deg);
+    }
+
+    100% {
+        transform: rotate(0);
+    }
+}
+
+.pswp__ui {
+    z-index: 1550;
+    visibility: visible;
+    opacity: 1;
+    -webkit-font-smoothing: auto;
+}
+
+.pswp__top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 44px;
+}
+
+.pswp__caption,
+.pswp__top-bar,
+.pswp--has_mouse .pswp__button--arrow--left,
+.pswp--has_mouse .pswp__button--arrow--right {
+    backface-visibility: hidden;
+    transition: opacity 333ms cubic-bezier(0.4, 0, 0.22, 1);
+    will-change: opacity;
+}
+
+.pswp--has_mouse .pswp__button--arrow--left,
+.pswp--has_mouse .pswp__button--arrow--right {
+    visibility: visible;
+}
+
+.pswp__ui--idle .pswp__top-bar {
+    opacity: 0;
+}
+
+.pswp__ui--idle .pswp__button--arrow--left,
+.pswp__ui--idle .pswp__button--arrow--right {
+    opacity: 0;
+}
+
+.pswp__ui--hidden .pswp__top-bar,
+.pswp__ui--hidden .pswp__caption,
+.pswp__ui--hidden .pswp__button--arrow--left,
+.pswp__ui--hidden .pswp__button--arrow--right {
+    opacity: 0.001;
+}
+
+.pswp__ui--one-slide .pswp__button--arrow--left,
+.pswp__ui--one-slide .pswp__button--arrow--right,
+.pswp__ui--one-slide .pswp__counter {
+    display: none;
+}
+
+.pswp__element--disabled {
+    display: none !important;
+}
+
+.pswp--minimal--dark .pswp__top-bar {
+    background: none;
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/article.css ---- */
+.gh-article {
+    padding-top: 80px;
+}
+
+.page-template .gh-article {
+    padding-top: 0;
+}
+
+.page-template .gh-article-header {
+    margin-top: var(--header-spacing, 80px);
+}
+
+.gh-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: calc(1.5rem * var(--font-multiplier, 1));
+}
+
+.gh-article-meta:not(:empty) {
+    margin-bottom: 12px;
+}
+
+.gh-article-meta > * {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.gh-article-meta > * + *::before {
+    width: 2px;
+    height: 2px;
+    content: "";
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.gh-article-title {
+    font-size: calc(clamp(3.2rem, 1.59vw + 2.56rem, 4.6rem) * var(--font-multiplier, 1));
+    line-height: 1.15;
+    word-break: break-word;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-article-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.gh-article-excerpt {
+    margin-top: 24px;
+    font-size: calc(1.8rem * var(--font-multiplier, 1));
+}
+
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-article-excerpt {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.gh-article-image {
+    margin: 64px 0 16px;
+}
+
+.gh-article-image img {
+    width: 100%;
+}
+
+.gh-article-comments {
+    margin-top: 64px;
+    margin-bottom: -24px;
+}
+
+.gh-article-comments-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+}
+
+.gh-article-comments-title {
+    font-size: calc(2.6rem * var(--font-multiplier, 1));
+}
+
+.gh-article-comments .gh-article-comments-title {
+    margin-bottom: 48px;
+}
+
+.gh-article-comments-header .gh-article-comments-title {
+    margin-bottom: 0;
+}
+
+.gh-article-comments-count {
+    color: var(--color-secondary-text);
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/content.css ---- */
+/* Content refers to styling all page and post content that is
+created within the Ghost editor. The main content handles
+headings, text, images and lists. We deal with cards lower down. */
+
+.gh-content {
+    margin-top: 48px;
+    font-size: calc(var(--content-font-size, 1.8rem) * var(--font-multiplier, 1));
+    letter-spacing: var(--content-letter-spacing, 0);
+    word-break: break-word;
+}
+
+/* Default vertical spacing */
+.gh-content > * + * {
+    margin-top: calc(1.6em * var(--content-spacing-multiplier, 1));
+    margin-bottom: 0;
+}
+
+/* [id] represents all headings h1-h6, reset all margins */
+.gh-content > [id] {
+    margin: 0;
+}
+
+.gh-content > .kg-card + [id] {
+    margin-top: calc(2em * var(--content-spacing-multiplier, 1)) !important;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-content > [id] {
+    font-family: var(--gh-font-heading, var(--font-serif));
+    letter-spacing: -0.01em;
+}
+
+/* Add back a top margin to all headings, unless a heading
+is the very first element in the post content */
+.gh-content > [id]:not(:first-child) {
+    margin-top: calc(1.6em * var(--content-spacing-multiplier, 1));
+}
+
+/* Add a small margin between a heading and anything after it */
+.gh-content > [id] + * {
+    margin-top: calc(1em * var(--content-spacing-multiplier, 1));
+}
+
+/* A larger margin before/after HRs and blockquotes */
+.gh-content > hr,
+.gh-content > blockquote,
+.gh-content > iframe,
+.gh-content > .kg-product-card {
+    position: relative;
+    margin-top: calc(3.2em * var(--content-spacing-multiplier, 1)) !important;
+}
+
+.gh-content > hr + *,
+.gh-content > blockquote + *,
+.gh-content > iframe + *,
+.gh-content > .kg-product-card + * {
+    margin-top: calc(3.2em * var(--content-spacing-multiplier, 1)) !important;
+}
+
+/* Now the content typography styles */
+.gh-content h2 {
+    font-size: calc(1.8em * var(--font-multiplier, 1));
+}
+
+.gh-content h3 {
+    font-size: calc(1.2em * var(--font-multiplier, 1));
+}
+
+.gh-content a {
+    color: var(--ghost-accent-color);
+    text-decoration: underline;
+    word-break: break-word;
+}
+
+.gh-content .kg-callout-card .kg-callout-text,
+.gh-content .kg-toggle-card .kg-toggle-content > ol,
+.gh-content .kg-toggle-card .kg-toggle-content > ul,
+.gh-content .kg-toggle-card .kg-toggle-content > p {
+    font-size: 0.95em;
+}
+
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > blockquote,
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > ol,
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > ul,
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > dl,
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content > p,
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .kg-callout-text,
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .kg-toggle-content > ol,
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .kg-toggle-content > ul,
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .kg-toggle-content > p {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.gh-content ul,
+.gh-content ol,
+.gh-content dl {
+    padding-left: 2.8rem;
+}
+
+.gh-content :is(li + li, li :is(ul, ol)) {
+    margin-top: 0.8rem;
+}
+
+.gh-content ol ol li {
+    list-style-type: lower-alpha;
+}
+
+.gh-content ol ol ol li {
+    list-style-type: lower-roman;
+}
+
+.gh-content hr {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-light-gray);
+    border: 0;
+}
+
+.gh-content table:not(.gist table) {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    overflow-x: auto;
+    font-family: var(--font-sans);
+    font-size: 1.6rem;
+    white-space: nowrap;
+    vertical-align: top;
+    border-spacing: 0;
+    border-collapse: collapse;
+    -webkit-overflow-scrolling: touch;
+    background: radial-gradient(ellipse at left, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 75%) 0 center, radial-gradient(ellipse at right, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 75%) 100% center;
+    background-repeat: no-repeat;
+    background-attachment: scroll, scroll;
+    background-size: 10px 100%, 10px 100%;
+}
+
+.gh-content table:not(.gist table) td:first-child {
+    background-image: linear-gradient(to right, rgba(255,255,255, 1) 50%, rgba(255,255,255, 0) 100%);
+    background-repeat: no-repeat;
+    background-size: 20px 100%;
+}
+
+.gh-content table:not(.gist table) td:last-child {
+    background-image: linear-gradient(to left, rgba(255,255,255, 1) 50%, rgba(255,255,255, 0) 100%);
+    background-repeat: no-repeat;
+    background-position: 100% 0;
+    background-size: 20px 100%;
+}
+
+.gh-content table:not(.gist table) th {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-darkgrey);
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    background-color: var(--color-white);
+}
+
+.gh-content table:not(.gist table) th,
+.gh-content table:not(.gist table) td {
+    padding: 6px 12px;
+    border: 1px solid var(--color-light-gray);
+}
+
+/* Page without header */
+.page-template .gh-content:only-child {
+    margin-top: 0 !important;
+}
+
+.page-template .gh-content:only-child > *:first-child:not(.kg-width-full) {
+    margin-top: var(--header-spacing, 80px);
+}
+
+.page-template .gh-content > *:last-child:not(.kg-width-full) {
+    margin-bottom: var(--footer-spacing, 0);
+}
+
+@media (max-width: 767px) {
+    .gh-content {
+        margin-top: 3.2rem;
+        font-size: 1.7rem;
+    }
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/card.css ---- */
+/* Add extra margin before/after any cards,
+except for when immediately preceeded by a heading */
+
+.gh-content :not(.kg-card):not(table):not([id]) + :is(.kg-card, table) {
+    margin-top: calc(2em * var(--content-spacing-multiplier, 1));
+}
+
+.gh-content :is(.kg-card, table) + :not(.kg-card):not(table):not([id]) {
+    margin-top: calc(2em * var(--content-spacing-multiplier, 1));
+}
+
+.gh-content :not(.kg-card):not([id]) + .kg-card:is(.kg-width-wide, .kg-width-full) {
+    margin-top: calc(4em * var(--content-spacing-multiplier, 1));
+}
+
+.gh-content .kg-card:is(.kg-width-wide, .kg-width-full) + :not(.kg-card):not([id]) {
+    margin-top: calc(4em * var(--content-spacing-multiplier, 1));
+}
+
+/* Remove space between full-width cards */
+.gh-content > .kg-width-full + .kg-width-full:not(.kg-width-full.kg-card-hascaption + .kg-width-full) {
+    margin-top: 0;
+}
+
+/* Image
+/* ---------------------------------------------------------- */
+
+.kg-image {
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Embed
+/* ---------------------------------------------------------- */
+
+.kg-embed-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Gallery
+/* ---------------------------------------------------------- */
+
+.kg-image[width][height],
+.kg-gallery-image {
+    cursor: pointer;
+}
+
+.kg-image-card a:hover,
+.kg-gallery-image a:hover {
+    opacity: 1 !important;
+}
+
+/* Toggle
+/* ---------------------------------------------------------- */
+
+.kg-card.kg-toggle-card .kg-toggle-heading-text {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .kg-toggle-card .kg-toggle-heading-text {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+/* Callout
+/* ---------------------------------------------------------- */
+
+.kg-callout-card.kg-card {
+    border-radius: 0.25em;
+}
+
+.kg-callout-card-accent a {
+    text-decoration: underline;
+}
+
+/* Blockquote
+/* ---------------------------------------------------------- */
+
+blockquote:not([class]) {
+    padding-left: 2rem;
+    border-left: 4px solid var(--ghost-accent-color);
+}
+
+blockquote.kg-blockquote-alt {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-secondary-text);
+}
+
+/* Button
+/* ---------------------------------------------------------- */
+
+.kg-card.kg-button-card .kg-btn {
+    font-size: 1em;
+}
+
+/* Header
+/* ---------------------------------------------------------- */
+
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .kg-card.kg-header-card h2.kg-header-card-header {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.has-serif-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-header-card h3.kg-header-card-subheader {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+/* Bookmark
+/* ---------------------------------------------------------- */
+
+.kg-bookmark-card a.kg-bookmark-container,
+.kg-bookmark-card a.kg-bookmark-container:hover,
+.kg-file-card-container,
+.kg-file-card-container:hover,
+.kg-audio-card,
+.kg-product-card-container {
+    background: var(--background-color, #fff) !important;
+    color: var(--color-darker-gray, #222) !important;
+    opacity: 1;
+}
+
+.kg-bookmark-card .kg-bookmark-container {
+    border-radius: 0.25em !important;
+}
+
+.kg-bookmark-card .kg-bookmark-content {
+    padding: 1.15em;
+}
+
+.kg-bookmark-card .kg-bookmark-title {
+    font-size: 0.9em;
+}
+
+.kg-bookmark-card .kg-bookmark-description {
+    max-height: none;
+    margin-top: 0.3em;
+    font-size: 0.8em;
+}
+
+.kg-bookmark-card .kg-bookmark-metadata {
+    font-size: 0.8em;
+}
+
+.kg-bookmark-card .kg-bookmark-thumbnail img {
+    border-radius: 0 0.2em 0.2em 0;
+}
+
+/* Product
+/* ---------------------------------------------------------- */
+
+.kg-product-card.kg-card .kg-product-card-image {
+    margin-bottom: 12px;
+}
+
+.kg-product-card.kg-card a.kg-product-card-button {
+    height: 2.8em;
+    margin-top: 12px;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .kg-product-card.kg-card .kg-product-card-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-product-card.kg-card .kg-product-card-description :is(p, ul, ol),
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-product-card.kg-card .kg-product-card-button {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+/* File
+/* ---------------------------------------------------------- */
+
+.kg-file-card.kg-card .kg-file-card-container {
+    padding: 0.6em;
+}
+
+.kg-file-card.kg-card .kg-file-card-contents {
+    margin: 4px 8px 6px;
+}
+
+.kg-file-card.kg-card .kg-file-card-metadata {
+    font-size: 0.9em;
+}
+
+.kg-file-card.kg-card .kg-file-card-filesize::before {
+    margin-right: 6px;
+    margin-left: 6px;
+}
+
+/* Audio
+/* ---------------------------------------------------------- */
+
+.has-light-text .kg-audio-card button {
+    color: #fff;
+}
+
+.has-light-text .kg-audio-card .kg-audio-volume-slider {
+    color: rgb(255 255 255 / 0.3)
+}
+
+/* Caption
+/* ---------------------------------------------------------- */
+
+figcaption {
+    margin-top: 12px;
+    font-size: calc(1.4rem * var(--font-multiplier, 1));
+    text-align: center;
+}
+
+.kg-card.kg-width-full figcaption {
+    padding: 0 16px;
+}
+
+figcaption a {
+    color: var(--ghost-accent-color);
+    text-decoration: underline;
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/general/archive.css ---- */
+.gh-archive {
+    margin-top: 80px;
+    margin-bottom: 80px;
+}
+
+.gh-archive-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+
+.gh-archive-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gh-archive-title {
+    font-size: calc(3.6rem * var(--font-multiplier, 1));
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-archive-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.gh-archive-description {
+    font-size: calc(1.7rem * var(--font-multiplier, 1));
+}
+
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-archive-description {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.author-template .gh-archive-image {
+    width: 88px;
+    margin-bottom: 8px;
+}
+
+.author-template .gh-archive-image img {
+    border-radius: 50%;
+}
+
+.gh-archive-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 1.5rem;
+}
+
+.gh-archive-social {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.gh-archive-social a[href*="facebook"],
+.gh-archive-social a[href*="twitter"],
+.gh-archive-social a[href*="instagram"],
+.gh-archive-social a[href*="youtube"],
+.gh-archive-social a[href*="linkedin"],
+.gh-archive-social a[href*="bluesky"],
+.gh-archive-social a[href*="threads"],
+.gh-archive-social a[href*="mastodon"],
+.gh-archive-social a[href*="tiktok"] {
+    font-size: 0;
+}
+
+@media (max-width: 767px) {
+    .gh-archive-inner {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/components/navbar.css ---- */
+.gh-head {
+    height: 100px;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-head {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.gh-head-inner {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-auto-flow: row dense;
+    column-gap: var(--head-nav-gap);
+    align-items: center;
+    height: 100%;
+}
+
+.gh-head-brand {
+    line-height: 1;
+}
+
+.gh-head-brand-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.gh-head-logo {
+    position: relative;
+    font-family: var(--gh-font-heading, var(--font-sans));
+    font-size: calc(2.6rem * var(--font-multiplier, 1));
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.gh-head-logo img {
+    max-height: 40px;
+}
+
+.gh-head-logo img:nth-child(2) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.gh-head-menu,
+.gh-head-link {
+    font-size: calc(1.6rem * var(--font-multiplier, 1));
+    font-weight: 500;
+}
+
+.gh-head-menu {
+    display: flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+}
+
+.gh-head .nav {
+    display: inline-flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;
+    list-style: none;
+}
+
+.gh-head .nav-more-toggle {
+    position: relative;
+    margin: 0 -6px;
+    font-size: inherit;
+    text-transform: inherit;
+}
+
+.gh-head .nav-more-toggle svg {
+    width: 24px;
+    height: 24px;
+}
+
+.gh-head-actions {
+    display: flex;
+    gap: var(--head-nav-gap);
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.gh-head-members {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.gh-head-btn.gh-btn {
+    font-family: var(--font-sans);
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.gh-head-btn:not(.gh-btn) {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ghost-accent-color);
+}
+
+.gh-head-btn svg {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+.gh-search {
+    margin-right: -6px;
+    margin-left: -6px;
+}
+
+.gh-search:hover {
+    opacity: 0.9;
+}
+
+.gh-head-brand .gh-search {
+    margin-right: 8px;
+}
+
+@media (max-width: 767px) {
+    .gh-head-members {
+        flex-direction: column-reverse;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .gh-head-actions .gh-search {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .gh-head-brand .gh-search {
+        display: none;
+    }
+
+    .gh-head:not(.is-dropdown-loaded) .gh-head-menu .nav > li {
+        opacity: 0;
+    }
+}
+
+/* Header variants
+/* ---------------------------------------------------------- */
+
+/*
+======================================================================
+LOGO   Home About Collection Author Portal             Login Subscribe
+======================================================================
+*/
+
+.is-head-left-logo .gh-head-inner {
+    grid-template-columns: auto 1fr auto;
+}
+
+@media (min-width: 992px) {
+    .is-head-left-logo .gh-head-menu {
+        margin-right: 64px;
+        margin-left: 16px;
+    }
+}
+
+/*
+======================================================================
+Home About Collection            LOGO                  Login Subscribe
+======================================================================
+*/
+
+.is-head-middle-logo .gh-head-inner {
+    grid-template-columns: 1fr auto 1fr;
+}
+
+.is-head-middle-logo .gh-head-brand {
+    grid-column-start: 2;
+}
+
+.is-head-middle-logo .gh-head-actions {
+    gap: 28px;
+}
+
+@media (min-width: 992px) {
+    .is-head-middle-logo .gh-head-menu {
+        margin-right: 64px;
+    }
+}
+
+/*
+======================================================================
+Search                         LOGO                    Login Subscribe
+                 Home About Collection Author Portal
+======================================================================
+*/
+
+.is-head-stacked.gh-head {
+    position: relative;
+    height: auto;
+}
+
+.is-head-stacked .gh-head-inner {
+    grid-template-columns: 1fr auto 1fr;
+}
+
+.is-head-stacked .gh-head-brand {
+    display: flex;
+    grid-row-start: 1;
+    grid-column-start: 2;
+    min-height: 80px;
+}
+
+@media (min-width: 992px) {
+    .is-head-stacked .gh-head-inner {
+        padding: 0;
+    }
+
+    .is-head-stacked .gh-head-brand {
+        display: flex;
+        align-items: center;
+        height: 80px;
+    }
+
+    .is-head-stacked .gh-head-menu {
+        grid-row-start: 2;
+        grid-column: 1 / 4;
+        justify-content: center;
+        height: 56px;
+        margin: 0 48px;
+    }
+
+    .is-head-stacked .gh-head-menu::before,
+    .is-head-stacked .gh-head-menu::after {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        content: "";
+        background-color: var(--color-border);
+    }
+
+    .is-head-stacked .gh-head-menu::after {
+        top: 136px;
+    }
+
+    .is-head-stacked .gh-head-actions {
+        grid-row-start: 1;
+        grid-column: 1 / 4;
+        justify-content: space-between;
+    }
+}
+
+/* Transparent header
+/* ---------------------------------------------------------- */
+
+.is-head-transparent.gh-head {
+    position: absolute;
+    right: 0;
+    left: 0;
+    z-index: 90;
+    background-color: transparent;
+}
+
+.is-head-transparent .gh-head-logo,
+.is-head-transparent.gh-head .nav > li a,
+.is-head-transparent .gh-head-description,
+.is-head-transparent .gh-search,
+.is-head-transparent .gh-social,
+.is-head-transparent .nav-more-toggle,
+.is-head-transparent .gh-head-link {
+    color: var(--color-white);
+}
+
+.is-head-transparent .gh-burger::before,
+.is-head-transparent .gh-burger::after {
+    background-color: var(--color-white);
+}
+
+.is-head-transparent .gh-head-btn {
+    color: #15171a;
+    background-color: #fff;
+}
+
+.is-head-transparent .gh-head-menu::before,
+.is-head-transparent .gh-head-menu::after {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Dark header
+/* ---------------------------------------------------------- */
+
+.is-head-dark:not(.is-head-transparent).gh-head {
+    background-color: var(--color-darker-gray);
+}
+
+.is-head-dark:not(.is-head-transparent) .gh-head-logo,
+.is-head-dark:not(.is-head-transparent).gh-head .nav a,
+.is-head-dark:not(.is-head-transparent) .gh-head-description,
+.is-head-dark:not(.is-head-transparent) .gh-search,
+.is-head-dark:not(.is-head-transparent) .gh-social,
+.is-head-dark:not(.is-head-transparent) .nav-more-toggle,
+.is-head-dark:not(.is-head-transparent) .gh-head-link {
+    color: var(--color-white);
+}
+
+.is-head-dark:not(.is-head-transparent) .gh-burger::before,
+.is-head-dark:not(.is-head-transparent) .gh-burger::after {
+    background-color: var(--color-white);
+}
+
+.is-head-dark:not(.is-head-transparent) .gh-head-btn {
+    color: #15171a;
+    background-color: #fff;
+}
+
+.is-head-dark:not(.is-head-transparent) .gh-head-menu::before,
+.is-head-dark:not(.is-head-transparent) .gh-head-menu::after {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Brand header
+/* ---------------------------------------------------------- */
+
+.is-head-brand:not(.is-head-transparent).gh-head {
+    background-color: var(--ghost-accent-color);
+}
+
+.is-head-brand:not(.is-head-transparent) .gh-head-logo,
+.is-head-brand:not(.is-head-transparent).gh-head .nav a,
+.is-head-brand:not(.is-head-transparent) .gh-head-description,
+.is-head-brand:not(.is-head-transparent) .gh-search,
+.is-head-brand:not(.is-head-transparent) .gh-social,
+.is-head-brand:not(.is-head-transparent) .nav-more-toggle,
+.is-head-brand:not(.is-head-transparent) .gh-head-link {
+    color: var(--color-white);
+}
+
+.is-head-brand:not(.is-head-transparent) .gh-burger::before,
+.is-head-brand:not(.is-head-transparent) .gh-burger::after {
+    background-color: var(--color-white);
+}
+
+.is-head-brand:not(.is-head-transparent) .gh-head-btn {
+    color: #15171a;
+    background-color: #fff;
+}
+
+.is-head-brand:not(.is-head-transparent) .gh-head-menu::before,
+.is-head-brand:not(.is-head-transparent) .gh-head-menu::after {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Dropdown menu
+/* ---------------------------------------------------------- */
+
+.gh-dropdown {
+    position: absolute;
+    top: 100%;
+    right: -16px;
+    z-index: 90;
+    width: 200px;
+    padding: 12px 0;
+    margin-top: 24px;
+    text-align: left;
+    visibility: hidden;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 7px 20px -5px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.2s;
+    transform: translate3d(0, 6px, 0);
+}
+
+.is-head-middle-logo .gh-dropdown {
+    right: auto;
+    left: -24px;
+}
+
+.is-dropdown-mega .gh-dropdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    column-gap: 40px;
+    width: auto;
+    padding: 20px 32px;
+}
+
+.is-dropdown-open .gh-dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gh-dropdown li a {
+    display: block;
+    padding: 6px 20px;
+    color: #15171a !important;
+}
+
+.is-dropdown-mega .gh-dropdown li a {
+    padding: 8px 0;
+}
+
+/* Mobile menu
+/* ---------------------------------------------------------- */
+
+.gh-burger {
+    position: relative;
+    display: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin-right: -3px;
+    appearance: none;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+}
+
+.gh-burger::before,
+.gh-burger::after {
+    position: absolute;
+    left: 3px;
+    width: 24px;
+    height: 1px;
+    content: "";
+    background-color: var(--color-darker-gray);
+    transition: all 0.2s cubic-bezier(0.04, 0.04, 0.12, 0.96) 0.1008s;
+}
+
+.gh-burger::before {
+    top: 11px;
+}
+
+.gh-burger::after {
+    bottom: 11px;
+}
+
+.is-head-open .gh-burger::before {
+    top: 15px;
+    transform: rotate(45deg);
+}
+
+.is-head-open .gh-burger::after {
+    bottom: 14px;
+    transform: rotate(-45deg);
+}
+
+@media (max-width: 767px) {
+    #gh-head {
+        height: 64px;
+    }
+
+    #gh-head .gh-head-inner {
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    #gh-head .gh-head-brand {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        grid-column-start: 1;
+        align-items: center;
+        height: 64px;
+    }
+
+    #gh-head .gh-head-logo {
+        font-size: 2.2rem;
+    }
+
+    .gh-burger {
+        display: block;
+    }
+
+    #gh-head .gh-head-menu,
+    #gh-head .gh-head-actions {
+        position: fixed;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    #gh-head .gh-head-menu {
+        transition: none;
+        transform: translateY(0);
+    }
+
+    #gh-head .nav {
+        gap: 20px;
+        align-items: center;
+        line-height: 1.4;
+    }
+
+    #gh-head .nav a {
+        font-size: 2.6rem;
+        font-weight: 600;
+        text-transform: none;
+    }
+
+    #gh-head .nav li {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    #gh-head .gh-head-actions {
+        text-align: center;
+    }
+
+    #gh-head :is(.gh-head-btn, .gh-head-link) {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    #gh-head .gh-head-btn {
+        width: 100%;
+        font-size: 1.8rem;
+        text-transform: none;
+    }
+
+    #gh-head .gh-head-btn:not(.gh-btn) {
+        font-size: 2rem;
+    }
+
+    #gh-main {
+        transition: opacity 0.4s;
+    }
+
+    .is-head-open#gh-head {
+        position: fixed;
+        inset: 0;
+        z-index: 3999999;
+        height: 100%;
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .is-head-open:not(.is-head-brand):not(.is-head-dark):not(.is-head-transparent)#gh-head {
+        background-color: var(--color-white);
+    }
+
+    .is-head-open.is-head-transparent#gh-head,
+    .is-head-open:is(.is-head-transparent, .is-head-brand)#gh-head .gh-head-actions {
+        background-color: var(--ghost-accent-color);
+    }
+
+    .is-head-open.is-head-dark#gh-head,
+    .is-head-open.is-head-dark#gh-head .gh-head-actions {
+        background-color: var(--color-darker-gray);
+    }
+
+    .is-head-open#gh-head .gh-head-menu,
+    .is-head-open#gh-head .gh-head-actions {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .is-head-open#gh-head .nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .is-head-open#gh-head .nav li {
+        opacity: 1;
+        transition: transform 0.2s, opacity 0.2s;
+        transform: translateY(0);
+    }
+
+    .is-head-open#gh-head .gh-head-actions {
+        position: sticky;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: inline-flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        padding: var(--gap) 0 calc(var(--gap) + 8px);
+        background-color: var(--color-white);
+    }
+
+    .is-head-open#gh-head :is(.gh-head-btn, .gh-head-link) {
+        opacity: 1;
+        transition: transform 0.4s, opacity 0.4s;
+        transition-delay: 0.2s;
+        transform: translateY(0);
+    }
+
+    .is-head-open#gh-head .gh-head-link {
+        transition-delay: 0.4s;
+    }
+
+    .is-head-open#gh-main {
+        opacity: 0;
+    }
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/components/header.css ---- */
+.gh-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(8rem, 13.64vw + 2.55rem, 20rem);
+    padding-bottom: clamp(8rem, 13.64vw + 2.55rem, 20rem);
+}
+
+.gh-header:not(.has-background-image):not(.has-background-color) {
+    max-width: var(--container-width, 1200px);
+    margin: 0 auto 40px;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.gh-header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+    word-break: break-word;
+}
+
+.gh-header-primary {
+    font-size: calc(clamp(3rem, 2.05vw + 3rem, 6rem) * var(--font-multiplier, 1));
+    line-height: 1.2;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-header-primary {
+    font-family: var(--gh-font-heading, var(--font-serif));
+    line-height: 1.1;
+}
+
+.gh-header-secondary {
+    font-size: calc(2.4rem * var(--font-multiplier, 1));
+}
+
+.gh-header-primary + .gh-header-secondary {
+    margin-top: 20px;
+}
+
+.gh-header-action {
+    margin-top: 40px;
+}
+
+.gh-header-button {
+    --multiplier: 1.2;
+
+    font-size: 2rem;
+}
+
+.gh-header-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 480px;
+    height: 56px;
+    padding: 0 4px 0 20px;
+    color: var(--color-secondary-text);
+    cursor: pointer;
+    background-color: var(--color-border);
+    border: 0;
+    border-radius: 48px;
+}
+
+.gh-header-image + .gh-header-content .gh-header-input {
+    color: var(--color-secondary-text-dark);
+    background-color: #fff;
+}
+
+.gh-header-input span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(100% - 8px);
+    padding: 0 24px;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--ghost-accent-color);
+    border-radius: 32px;
+}
+
+.gh-header-input[data-ghost-search] span {
+    aspect-ratio: 1;
+    padding: 0;
+    color: var(--color-darker-gray);
+    background-color: transparent;
+}
+
+/* With background image or color */
+
+.gh-header[class*="has-background"] {
+    position: relative;
+    margin-bottom: 80px;
+}
+
+.gh-header[class*="has-background"] .gh-header-content {
+    position: relative;
+    z-index: 20;
+}
+
+.gh-header[class*="has-background"] :is(.gh-header-primary, .gh-header-secondary) {
+    color: #fff;
+}
+
+.gh-header[class*="has-background"] .gh-header-input {
+    border: 0;
+}
+
+.gh-header[class*="has-background"] .gh-header-button {
+    color: #15171a;
+    background-color: #fff;
+}
+
+/* With background image */
+
+.gh-header.has-background-image::before {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    content: "";
+    background-color: #15171a;
+    opacity: 0.5;
+}
+
+.gh-header.has-background-image .gh-header-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* With background color */
+
+.gh-header.has-background-color {
+    background-color: var(--ghost-accent-color);
+}
+
+/* Side by side */
+
+.gh-header.is-side {
+    padding-top: 80px;
+    padding-bottom: 120px;
+}
+
+.gh-header.is-side .gh-header-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+
+.gh-header.is-side .gh-header-image {
+    position: static;
+}
+
+.gh-header.is-side .gh-header-content {
+    align-items: flex-start;
+    padding-left: 32px;
+    text-align: left;
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/components/list.css ---- */
+.gh-list + .gh-list {
+    margin-top: clamp(10rem, 11.36vw + 3.45rem, 16rem);
+}
+
+.gh-list-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.gh-list-header {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.gh-list-title {
+    font-size: calc(2.7rem * var(--font-multiplier, 1));
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-list-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.gh-list-item-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gh-list-item-inner:hover {
+    opacity: 1;
+}
+
+.gh-list-item-title {
+    font-size: calc(2rem * var(--font-multiplier, 1));
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    word-break: break-word;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-list-item-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.gh-list-item-excerpt {
+    margin-top: 16px;
+    margin-bottom: 12px;
+    font-size: calc(1.5rem * var(--font-multiplier, 1));
+    word-break: break-word;
+}
+
+.gh-list-item-primary-tag,
+.gh-list-item-primary-author,
+.gh-list-item-published-at,
+.gh-list-item-reading-time {
+    display: inline-block;
+    font-size: calc(1.35rem * var(--font-multiplier, 1));
+    line-height: 1.1;
+}
+
+.gh-list-item-primary-author,
+.gh-list-item-published-at {
+    font-weight: 500;
+}
+
+.gh-list-item-primary-author::before,
+.gh-list-item-published-at::before,
+.gh-list-item-reading-time::before {
+    display: inline-block;
+    margin-right: 0.35em;
+}
+
+.gh-list-item-primary-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.gh-list-item-primary-author::before {
+    font-weight: 300;
+    content: "by";
+}
+
+.gh-list-item-published-at::before {
+    font-weight: 300;
+    content: "on";
+}
+
+.gh-list-item-primary-author + .gh-list-item-reading-time::before,
+.gh-list-item-published-at + .gh-list-item-reading-time::before {
+    content: "•";
+}
+
+.gh-list-item-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+}
+
+.gh-list-item-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Grid layout */
+
+.gh-list.grid .gh-list-feed {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 64px 48px;
+}
+
+/* 2-column grid layout */
+
+.gh-list.grid:not(.magazine)[data-column="2"] .gh-list-feed {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.gh-list.grid:not(.magazine)[data-column="2"] .gh-list-item-title {
+    font-size: 2.6rem;
+}
+
+/* 3-column grid layout */
+
+.gh-list.grid:not(.magazine)[data-column="3"] .gh-list-feed {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Magazine layout */
+
+.gh-list.grid.magazine .gh-list-item:first-child {
+    grid-column: 1 / -1;
+}
+
+.gh-list.grid.magazine .gh-list-item:first-child .gh-list-item-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+
+.gh-list.grid.magazine .gh-list-item:first-child .gh-list-item-title {
+    font-size: calc(clamp(3rem, 1.36vw + 2.45rem, 4.2rem) * var(--font-multiplier, 1));
+    line-height: 1.1;
+}
+
+/* Simple layout */
+
+.gh-list.simple .gh-list-feed {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3.2rem, 3.64vw + 1.75rem, 6.4rem);
+}
+
+.gh-list.simple .gh-list-item-inner {
+    flex-direction: row;
+    gap: 48px;
+    align-items: center;
+}
+
+.gh-list.simple .gh-list-item-inner > * {
+    flex: 1;
+}
+
+.gh-list.simple .gh-list-item-title {
+    font-size: calc(3.2rem * var(--font-multiplier, 1));
+}
+
+/* Media queries */
+
+@media (max-width: 767px) {
+    .gh-list.grid .gh-list-feed {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gh-list.grid.magazine .gh-list-item:first-child .gh-list-item-inner {
+        display: flex;
+    }
+
+    .gh-list.simple .gh-list-item-inner {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 768px) {
+    .gh-list.grid .gh-list-feed {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .gh-list.grid .gh-list-feed {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .gh-list.grid .gh-list-feed {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/components/cta.css ---- */
+.gh-cta {
+    margin-top: clamp(10rem, 11.36vw + 3.45rem, 16rem);
+}
+
+.gh-cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: clamp(4.8rem, 3.64vw + 3.35rem, 8rem);
+    padding-bottom: clamp(4.8rem, 3.64vw + 3.35rem, 8rem);
+    text-align: center;
+}
+
+.gh-cta-title {
+    font-size: calc(clamp(2.4rem, 1.36vw + 1.85rem, 3.6rem) * var(--font-multiplier, 1));
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .gh-cta-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.gh-cta-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 480px;
+    height: 52px;
+    padding: 0 4px 0 20px;
+    line-height: 1;
+    color: var(--color-secondary-text);
+    cursor: pointer;
+    background-color: var(--color-border);
+    border: 0;
+    border-radius: 32px;
+}
+
+.gh-cta-title + .gh-cta-input {
+    margin-top: 32px;
+}
+
+.gh-cta-input span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(100% - 8px);
+    padding: 0 16px;
+    font-weight: 600;
+    line-height: 1;
+    color: #fff;
+    background-color: var(--ghost-accent-color);
+    border-radius: 32px;
+}
+
+/* ---- node_modules/@tryghost/shared-theme-assets/assets/css/v2/components/footer.css ---- */
+.gh-foot {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    font-size: calc(1.6rem * var(--font-multiplier, 1));
+    text-align: center;
+}
+
+.is-font-serif:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-foot {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+.gh-foot-inner {
+    display: grid;
+    gap: 32px;
+    justify-content: center;
+}
+
+.gh-foot .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+}
+
+.gh-copyright {
+    color: var(--color-secondary-text);
+}
+
+.gh-copyright a {
+    color: var(--color-secondary-text);
+    text-decoration: underline;
+}
+
+
+
+:root {
+    --font-serif: EB Garamond, serif;
+    --font-sans: Poppins, sans-serif;
+    /* Single source of truth for the gap between homepage sections
+       (tag blocks, CTA) - change this one value to retune all of them. */
+    --gh-section-gap: 5rem;
+
+    /* Good Loser brand palette. --gl-night is brand navy taken down to a
+       viewing-room dark - the page background when the lights are dimmed. */
+    --gl-navy: #214181;
+    --gl-red: #b02724;
+    --gl-night: #0e1830;
+    --gl-sky: #6bb7e5;
+    --gl-night-text: #f5f1e8;
+
+    /* Readable secondary text (the base theme's 40% grey is too faint for
+       body copy) and the text colour that sits on accent-coloured fills. */
+    --gl-text-soft: rgba(0, 0, 0, 0.72);
+    --gl-on-accent: #fff;
+}
+
+:root.has-light-text {
+    --gl-text-soft: rgba(255, 255, 255, 0.8);
+}
+
+/* Dim the lights: .is-dim always rides with .has-light-text, which flips the
+   base theme's text/border palette for a dark background. */
+:root.is-dim {
+    --background-color: var(--gl-night);
+    color-scheme: dark;
+
+    /* The site accent is brand navy, which disappears on the night
+       background - swap in brand sky for links, labels and buttons, with
+       dark text on top of it. Beats Ghost's injected :root accent on
+       specificity. */
+    --ghost-accent-color: var(--gl-sky);
+    --gl-on-accent: var(--gl-night);
+}
+
+.is-dim :is(.gh-primary-btn, .gh-header-input span, .gh-cta-input span) {
+    color: var(--gl-on-accent);
+}
+
+/* Per-tag accent colours are set inline and are often dark too. */
+.is-dim .gh-list-item-primary-tag {
+    color: var(--ghost-accent-color) !important;
+}
+
+/* "Visit Page" pill - post lists. */
+.gh-visit-pill {
+    background-color: var(--ghost-accent-color);
+    border-radius: 100px;
+    color: var(--gl-on-accent);
+    display: inline-block;
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.45em 0.95em;
+    white-space: nowrap;
+}
+
+
+body {
+    background-color: var(--background-color);
+    transition: background-color 0.3s;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) {
+    --font-multiplier: 1.1;
+
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+/* Navbar */
+
+/* Sticky header. Needs its own background so content doesn't show through;
+   the mobile open-menu state switches it to position: fixed on its own. */
+#gh-head {
+    background-color: var(--background-color);
+    position: sticky;
+    top: 0;
+    transition: background-color 0.3s;
+    z-index: 900;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-head-btn {
+    font-family: var(--gh-font-body, var(--font-serif));
+    font-size: 1.85rem;
+    font-weight: 700;
+    border-radius: 0;
+}
+
+@media (max-width: 1023px) {
+    #gh-head a:not(.gh-primary-btn) {
+        color: var(--color-black);
+    }
+
+    /* Night mode: the overrides above hard-code black, and the open mobile
+       menu paints itself white - keep both on the night palette instead. */
+    .is-dim #gh-head a:not(.gh-primary-btn),
+    .is-dim #gh-head.is-head-open .gh-search {
+        color: var(--gl-night-text);
+    }
+
+    .is-dim #gh-head.is-head-open .gh-burger::after,
+    .is-dim #gh-head.is-head-open .gh-burger::before {
+        background-color: var(--gl-night-text);
+    }
+
+    /* Matches the base rule's :not() chain so it wins on specificity. */
+    :root.is-dim .is-head-open:not(.is-head-brand):not(.is-head-dark):not(.is-head-transparent)#gh-head,
+    :root.is-dim .is-head-open#gh-head .gh-head-actions {
+        background-color: var(--gl-night);
+    }
+
+    #gh-head.is-head-open .gh-search {
+        color: var(--color-black);
+    }
+
+    #gh-head.is-head-open .gh-burger::after,
+    #gh-head.is-head-open .gh-burger::before {
+        background-color: var(--color-black);
+    }
+}
+
+/* Header */
+
+.gh-header {
+    padding-top: clamp(8rem, 13.64vw + 3.6rem, 20rem);
+    padding-bottom: clamp(8rem, 13.64vw + 3.6rem, 20rem);
+    border: none !important;
+}
+
+.gh-header.has-background-image {
+    padding-top: clamp(8rem, 13.64vw + 5rem, 30rem);
+    padding-bottom: clamp(8rem, 13.64vw + 5rem, 30rem);
+}
+
+.gh-header-content {
+    max-width: 1080px;
+}
+
+.gh-header-primary {
+    --font-multipler: 1.06;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-header-primary {
+    font-family: var(--gh-font-heading, var(--font-serif));
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-header-input {
+    font-family: var(--gh-font-body, var(--font-serif));
+    font-size: 2.2rem;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-header-input span {
+    font-weight: 700;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-header-input,
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-header-input span {
+    border-radius: 0;
+}
+
+/* Post list */
+
+.gh-main .gh-list:first-child {
+    margin-top: 60px;
+}
+
+/* Tag sections used a huge clamp(10rem, ..., 16rem) top margin from the base
+   theme - collapse it down to the shared section rhythm. */
+.gh-list + .gh-list {
+    margin-top: var(--gh-section-gap);
+}
+
+.gh-list {
+    text-align: center;
+}
+
+.gh-list-header {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+}
+
+.gh-list-title {
+    font-size: 2rem;
+    color: var(--ghost-accent-color);
+}
+
+.gh-list-item-primary-tag {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--ghost-accent-color);
+}
+
+/* Category: its own link to the tag page; only the text is clickable. */
+a.gh-list-item-primary-tag {
+    display: block;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.15s;
+    width: fit-content;
+}
+
+a.gh-list-item-primary-tag:hover,
+a.gh-list-item-primary-tag:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-list-item-primary-tag {
+    --font-multiplier: 1.2;
+}
+
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-list-item-image img,
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-article-image img {
+    border-radius: 20px;
+}
+
+.gh-list.grid .no-image .gh-list-item-inner {
+    padding: 3vmin 0;
+}
+
+@media (min-width: 768px) {
+    .gh-list.grid:not([data-column="3"]) .gh-list-feed {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gh-list.grid:not(.magazine)[data-column="3"] .gh-list-feed {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gh-list-item.no-image {
+        position: relative;
+    }
+
+    .gh-list-item.no-image .gh-list-item-inner {
+        height: 100%;
+    }
+
+    .gh-list.grid.gh-list.grid.magazine .gh-list-item:first-child.no-image .gh-list-item-inner {
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .gh-list.grid .gh-list-item.no-image::after,
+    .gh-list.grid .gh-list-item:not(.no-image) + .gh-list-item.no-image::before {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        display: block;
+        width: 1px;
+        content: "";
+        background: var(--color-border);
+    }
+
+    .gh-list.grid .gh-list-item.no-image::after {
+        right: -24px;
+    }
+
+    .gh-list.grid .gh-list-item.no-image::before {
+        left: -24px;
+    }
+
+    .gh-list.grid.magazine .gh-list-item:first-child::after,
+    .gh-list.grid.magazine .gh-list-item:first-child::before,
+    .gh-list.grid.magazine .gh-list-item:nth-child(5)::after,
+    .gh-list.grid:not(.magazine)[data-column="3"] .gh-list-item:nth-child(3)::after,
+    .gh-list.grid:not(.magazine)[data-column="4"] .gh-list-item:nth-child(4)::after {
+        display: none;
+    }
+
+    .gh-list.grid.magazine .gh-list-item:nth-child(3)::after,
+    .gh-list.grid:not(.magazine)[data-column="4"] .gh-list-item:nth-child(2)::after {
+        display: none;
+    }
+}
+
+@media (min-width: 1020px) {
+    .gh-list.grid:not([data-column="3"]) .gh-list-feed {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .gh-list.grid:not(.magazine)[data-column="3"] .gh-list-feed {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gh-list.grid.magazine .gh-list-item:nth-child(3)::after,
+    .gh-list.grid:not(.magazine)[data-column="4"] .gh-list-item:nth-child(2)::after {
+        display: block;
+    }
+}
+
+@media (min-width: 1200px) {
+    .gh-header-input {
+        max-width: 560px;
+        height: 68px;
+        padding-right: 6px;
+        padding-left: 24px;
+    }
+
+    .gh-header-input span {
+        height: calc(100% - 12px);
+    }
+
+    .gh-list.grid:not(.magazine)[data-column="3"] .gh-list-feed {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .gh-list.grid:not(.magazine)[data-column="3"] .gh-list-item:nth-child(4) {
+        display: none;
+    }
+
+    .gh-list.grid:not(.magazine)[data-column="3"] .gh-list-item:nth-child(2) {
+        grid-column: span 2;
+    }
+
+    .gh-list.grid:not(.magazine)[data-column="3"] .gh-list-item:nth-child(2) .gh-list-item-title {
+        --font-multiplier: 1.4;
+    }
+}
+
+.gh-list.grid.magazine .gh-list-item:first-child.no-image .gh-list-item-inner {
+    grid-template-columns: 1fr;
+}
+
+.gh-list.grid.magazine .gh-list-item:not(:first-child) .gh-list-item-excerpt {
+    display: none;
+}
+
+.gh-list.grid.magazine .gh-list-item:first-child .gh-list-item-inner {
+    align-items: center;
+    min-height: 40vmin;
+}
+
+.gh-list.grid.magazine .gh-list-item:first-child .gh-list-item-content {
+    max-width: 520px;
+    padding: 0 30px;
+    margin: 0 auto;
+}
+
+.gh-list.grid.magazine .gh-list-item:first-child.no-image .gh-list-item-content {
+    max-width: 720px;
+}
+
+.gh-list.grid.magazine .gh-list-item:first-child .gh-list-item-title {
+    --font-multiplier: 1.26;
+
+    line-height: 1.1em;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-list.grid.magazine .gh-list-item:first-child .gh-list-item-title {
+    font-weight: 600;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-list.grid.magazine .gh-list-item:first-child .gh-list-item-excerpt {
+    --font-multiplier: 1.25;
+
+    line-height: 1.4;
+}
+
+.gh-list .gh-list-item-image {
+    aspect-ratio: unset;
+}
+
+.gh-list .gh-list-item-image img {
+    position: unset;
+    height: unset;
+    object-fit: unset;
+}
+
+/* Article */
+
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) h1,
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) h2,
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) h3 {
+    letter-spacing: -0.025em;
+}
+
+.gh-article-header {
+    text-align: center;
+}
+
+.gh-article-title {
+    --font-multiplier: 1.25;
+
+    word-break: break-word;
+}
+
+/* Tag/author archive header: single column, left-aligned with the same
+   smaller headline as post and page headers (the base theme puts the name in
+   a left column beside the tag image). */
+.gh-archive-inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    text-align: left;
+}
+
+.gh-archive-header {
+    align-items: flex-start;
+    max-width: 720px;
+}
+
+.gh-archive-title {
+    --font-multiplier: 1;
+
+    font-size: clamp(2.8rem, 1.2vw + 2.2rem, 3.8rem);
+    line-height: 1.15;
+    word-break: break-word;
+}
+
+.gh-archive-meta,
+.gh-archive-social {
+    justify-content: flex-start;
+}
+
+/* Tag/author archive header: base theme leaves 80px below it. On tag pages
+   that stacks with .gh-vp's own top margin for way too much air between the
+   title and the player - tighten it up. */
+.gh-archive {
+    margin-bottom: 40px;
+    margin-top: 32px;
+}
+
+.gh-article-meta {
+    justify-content: center;
+}
+
+/* Post pages: a smaller headline, left-aligned with its category and
+   excerpt (pages share the same style). */
+/* Base theme pads the article 80px below the header - pull the headline up. */
+:is(.post-template, .page-template) .gh-article {
+    padding-top: 32px;
+}
+
+:is(.post-template, .page-template) .gh-article-header {
+    text-align: left;
+}
+
+:is(.post-template, .page-template) .gh-article-meta {
+    justify-content: flex-start;
+}
+
+:is(.post-template, .page-template) .gh-article-title {
+    --font-multiplier: 1;
+
+    font-size: clamp(2.8rem, 1.2vw + 2.2rem, 3.8rem);
+    line-height: 1.15;
+}
+
+/* The base theme also pushes page headers down by the header spacing. */
+.page-template .gh-article-header {
+    margin-top: 0;
+}
+
+/* Tighter gap under the headline (base theme leaves 64px before the image). */
+:is(.post-template, .page-template) .gh-article-title + .gh-article-excerpt {
+    margin-top: 12px;
+}
+
+:is(.post-template, .page-template) .gh-article-header > .gh-article-image {
+    margin-top: 28px;
+}
+
+.gh-article-meta-tag {
+    font-weight: 600;
+    color: var(--ghost-accent-color);
+}
+
+/* CTA */
+
+.gh-cta {
+    /* Base theme uses clamp(10rem, ..., 16rem) here - match the same
+       shared rhythm as the tag sections above it. */
+    margin-top: var(--gh-section-gap);
+}
+
+.gh-cta-inner {
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-cta-input,
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-cta-input span {
+    border-radius: 0;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-cta-input {
+    font-family: var(--gh-font-body, var(--font-serif));
+    font-size: 1.9rem;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-cta-input span {
+    font-weight: 700;
+}
+
+/* Archive */
+
+.is-font-sans.tag-template:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-archive-image img {
+    border-radius: 16px;
+}
+
+/* Share */
+
+.gh-meta-share {
+    justify-content: center;
+    margin-top: 48px;
+}
+
+.gh-button-share {
+    font-size: 1.8rem;
+}
+
+/* Cards */
+
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-product-card-container {
+    border-radius: 16px;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-product-card-container {
+    border-radius: 0;
+}
+
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-product-card-image {
+    border-radius: 8px;
+}
+
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-product-card .kg-product-card-button {
+    border-radius: 32px;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-product-card .kg-product-card-button {
+    border-radius: 0;
+}
+
+.is-font-sans:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .kg-image-card img {
+    border-radius: 16px;
+}
+
+.is-font-serif:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]):not([class*=" gh-font-body"]):not([class^="gh-font-body"]) figcaption {
+    --font-multiplier: 1.15;
+}
+
+/* ==========================================================================
+   Video Playlist (homepage "featured" + per-tag pages) — JS-driven,
+   single category per instance, paginated rail.
+   Follows the page's day/night palette; the thumbnail rail sits below the
+   player as a horizontal strip at every screen size and loads more videos
+   as it's scrolled to the end.
+   ========================================================================== */
+
+.gh-vp {
+    margin-top: 1.5rem;
+    padding-left: var(--gap);
+    padding-right: var(--gap);
+}
+
+/* Homepage: the player is the first thing on the page, so it only needs to
+   clear the nav. */
+.gh-main > .gh-vp:first-child {
+    margin-top: 32px;
+}
+
+/* Whatever section follows the player (the magazine list on the homepage,
+   the post grid on a tag page) needs real breathing room. */
+.gh-vp + .gh-list {
+    margin-top: var(--gh-section-gap);
+}
+
+.gh-vp-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 0 auto;
+    max-width: var(--container-width, 1200px);
+}
+
+.gh-vp-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0; /* allow the flex child to shrink below content size */
+}
+
+.gh-vp-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Up to two lines, then an ellipsis. */
+.gh-vp-meta-title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    font-family: var(--gh-font-heading, var(--font-serif));
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow: hidden;
+}
+
+.gh-vp-meta-title a {
+    color: inherit;
+}
+
+/* Two lines max - video-playlists.js trims the text so the (Visit Page)
+   link always lands at the end of the second line. */
+.gh-vp-meta-excerpt {
+    color: var(--gl-text-soft);
+    font-size: 1.4rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.gh-vp-visit-link {
+    color: var(--ghost-accent-color);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .gh-vp-meta-title {
+        font-size: clamp(2.8rem, 1.6vw + 1.6rem, 3.6rem);
+        line-height: 1.15;
+    }
+
+    .gh-vp-meta-excerpt {
+        font-size: 1.55rem;
+    }
+}
+
+.gh-vp-player {
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.gh-vp-player-frame {
+    padding-top: 56.25%;
+    position: relative;
+    width: 100%;
+}
+
+.gh-vp-player-frame iframe {
+    border: 0;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+.gh-vp-empty {
+    color: var(--color-secondary-text);
+    font-size: 1.5rem;
+    padding: 40px 0;
+    text-align: center;
+}
+
+/* Rail: horizontal scroll strip under the player. */
+.gh-vp-rail {
+    --gh-vp-thumb-width: 140px;
+
+    min-width: 0;
+    position: relative;
+}
+
+/* Prev/next arrows, centred on the thumbnail images. Only for devices with
+   a mouse or trackpad - phones and tablets just swipe the strip. */
+.gh-vp-arrow {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gh-vp-arrow {
+        align-items: center;
+        appearance: none;
+        background-color: var(--background-color);
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        color: var(--color-darker-gray);
+        cursor: pointer;
+        display: flex;
+        height: 40px;
+        justify-content: center;
+        padding: 0;
+        position: absolute;
+        top: calc(5px + var(--gh-vp-thumb-width) * 9 / 32);
+        transform: translateY(-50%);
+        transition: opacity 0.2s;
+        width: 40px;
+        z-index: 2;
+    }
+
+    .gh-vp-arrow-prev {
+        left: -14px;
+    }
+
+    .gh-vp-arrow-next {
+        right: -14px;
+    }
+
+    .gh-vp-arrow:hover {
+        border-color: var(--color-secondary-text);
+    }
+
+    .gh-vp-arrow:disabled {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+.gh-vp-rail-list {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    /* Padding keeps the current-video outline ring from being clipped by
+       the scroll container's edge. */
+    padding: 5px 5px 10px;
+    scroll-padding-inline: 5px;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--color-border) transparent;
+    scrollbar-width: thin;
+}
+
+.gh-vp-thumb {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex: 0 0 var(--gh-vp-thumb-width);
+    flex-direction: column;
+    padding: 0;
+    scroll-snap-align: start;
+    text-align: left;
+}
+
+.gh-vp-thumb-image {
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-border);
+    background-position: center;
+    background-size: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    outline: 3px solid transparent;
+    outline-offset: 2px;
+    position: relative;
+    transition: outline-color 0.2s, opacity 0.2s;
+}
+
+.gh-vp-thumb:not([aria-current="true"]) .gh-vp-thumb-image {
+    opacity: 0.72;
+}
+
+.gh-vp-thumb:hover .gh-vp-thumb-image,
+.gh-vp-thumb:focus-visible .gh-vp-thumb-image {
+    opacity: 1;
+}
+
+.gh-vp-thumb[aria-current="true"] .gh-vp-thumb-image {
+    outline-color: var(--ghost-accent-color);
+}
+
+.gh-vp-thumb-watched::after {
+    background-color: var(--ghost-accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--background-color);
+    content: "";
+    height: 10px;
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 10px;
+}
+
+/* Fixed 2-line box so thumbnails with short vs. long titles stay aligned. */
+.gh-vp-thumb-title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: var(--color-secondary-text);
+    display: -webkit-box;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gh-vp-thumb[aria-current="true"] .gh-vp-thumb-title,
+.gh-vp-thumb:hover .gh-vp-thumb-title {
+    color: var(--color-darker-gray);
+}
+
+@media (min-width: 768px) {
+    .gh-vp-rail {
+        --gh-vp-thumb-width: 240px;
+    }
+}
+
+@media (max-width: 767px) {
+    .gh-vp-rail-list {
+        gap: 12px;
+    }
+
+    .gh-vp-thumb-title {
+        font-size: 1.2rem;
+    }
+}
+
+/* Stack layout (home, tag and author pages): one post per row, thumbnail
+   in the first column, headline and opening text in the second. */
+.gh-list.stack {
+    text-align: left;
+}
+
+.gh-list.stack .gh-list-feed {
+    display: flex;
+    flex-direction: column;
+}
+
+.gh-list.stack .gh-list-item + .gh-list-item {
+    border-top: 1px solid var(--color-border);
+    margin-top: clamp(2.4rem, 2.5vw + 1.2rem, 4.8rem);
+    padding-top: clamp(2.4rem, 2.5vw + 1.2rem, 4.8rem);
+}
+
+/* Mobile: thumbnail stacked above the text. */
+.gh-list.stack .gh-list-item-inner {
+    align-items: start;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Posts without a feature image let the text take both columns. */
+.gh-list.stack .gh-list-item.no-image .gh-list-item-content {
+    grid-column: 1 / -1;
+}
+
+.gh-list.stack .gh-list-item-image {
+    aspect-ratio: 16 / 9;
+}
+
+.gh-list.stack .gh-list-item-image img {
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    position: absolute;
+}
+
+.gh-list.stack .gh-list-item-primary-tag {
+    margin-bottom: 6px;
+}
+
+.gh-list.stack .gh-list-item-title {
+    --font-multiplier: 1;
+
+    font-size: clamp(1.8rem, 1.2vw + 1.4rem, 3rem);
+    line-height: 1.15;
+}
+
+.gh-list.stack .gh-list-item-excerpt {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    color: var(--gl-text-soft);
+    display: -webkit-box;
+    font-size: calc(1.5rem * var(--font-multiplier, 1));
+    line-height: 1.55;
+    margin: 8px 0 0;
+    overflow: hidden;
+}
+
+.gh-list.stack .gh-list-item-excerpt:empty {
+    display: none;
+}
+
+.gh-list.stack .gh-visit-pill {
+    margin-top: 14px;
+}
+
+@media (min-width: 768px) {
+    .gh-list.stack .gh-list-item-inner {
+        gap: clamp(2.4rem, 2.5vw, 4rem);
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .gh-list.stack .gh-list-item-excerpt {
+        -webkit-line-clamp: 4;
+        font-size: calc(1.7rem * var(--font-multiplier, 1));
+        margin-top: 12px;
+    }
+}
+
+/* Post feed "Load more" (home, tag and author pages). */
+.gh-loadmore {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 100px;
+    color: var(--color-darker-gray);
+    cursor: pointer;
+    display: block;
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 48px auto 0;
+    padding: 0.7em 2em;
+}
+
+.gh-loadmore:hover {
+    border-color: var(--color-secondary-text);
+}
+
+/* ==========================================================================
+   Dim the lights (night mode toggle)
+   ========================================================================== */
+
+.gh-dim-toggle {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--color-darker-gray);
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    padding: 0;
+}
+
+.gh-dim-toggle:hover {
+    opacity: 0.8;
+}
+
+.gh-dim-icon-sun,
+.is-dim .gh-dim-icon-moon {
+    display: none;
+}
+
+.is-dim .gh-dim-icon-sun {
+    display: block;
+}
+
+.gh-head-brand .gh-dim-toggle {
+    margin-right: 12px;
+}
+
+/* ES/EN language switch - a small outlined label beside the night toggle. */
+.gh-lang-toggle {
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 100px;
+    color: var(--color-darker-gray);
+    display: inline-flex;
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: 1.2rem;
+    font-weight: 700;
+    height: 26px;
+    justify-content: center;
+    letter-spacing: 0.06em;
+    min-width: 38px;
+    padding: 0 8px;
+}
+
+.gh-lang-toggle:hover {
+    border-color: var(--color-secondary-text);
+    opacity: 1;
+}
+
+.gh-head-brand .gh-lang-toggle {
+    margin-right: 12px;
+}
+
+/* Same mobile/desktop split the base theme uses for the search button. */
+@media (max-width: 1023px) {
+    /* Base grid is logo | search | burger - make room for the language
+       and night toggles. */
+    #gh-head .gh-head-brand {
+        grid-template-columns: 1fr auto auto auto auto;
+    }
+
+    .gh-head-actions :is(.gh-dim-toggle, .gh-lang-toggle) {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gh-head-brand :is(.gh-dim-toggle, .gh-lang-toggle) {
+        display: none;
+    }
+}
+
+/* Ghost comments: in night mode the page declares color-scheme: dark, and a
+   browser paints an iframe whose own scheme differs (the comments widget's
+   is light) with an opaque white background - white text on white. Keep
+   the widget's frame on a matching scheme so it stays transparent; its
+   text colours follow data-color-scheme (dim-lights.js). */
+.gh-article-comments {
+    color-scheme: light;
+}
+
+/* --- Tablets get the phone header ---------------------------------------
+   Between 768 and 1023px there isn't room for the full menu beside a
+   centred logo (the theme collapsed it into "..."), so tablets use the
+   base theme's phone header: menu button, slide-down menu. These rules are
+   the base theme's own phone rules (shared-theme-assets navbar.css),
+   applied to this range too. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .gh-head-members {
+        flex-direction: column-reverse;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .gh-head-actions .gh-search {
+        display: none;
+    }
+
+    #gh-head {
+        height: 64px;
+    }
+
+    #gh-head .gh-head-inner {
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    #gh-head .gh-head-brand {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        grid-column-start: 1;
+        align-items: center;
+        height: 64px;
+    }
+
+    #gh-head .gh-head-logo {
+        font-size: 2.2rem;
+    }
+
+    .gh-burger {
+        display: block;
+    }
+
+    #gh-head .gh-head-menu,
+    #gh-head .gh-head-actions {
+        position: fixed;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    #gh-head .gh-head-menu {
+        transition: none;
+        transform: translateY(0);
+    }
+
+    #gh-head .nav {
+        gap: 20px;
+        align-items: center;
+        line-height: 1.4;
+    }
+
+    #gh-head .nav a {
+        font-size: 2.6rem;
+        font-weight: 600;
+        text-transform: none;
+    }
+
+    #gh-head .nav li {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    #gh-head .gh-head-actions {
+        text-align: center;
+    }
+
+    #gh-head :is(.gh-head-btn, .gh-head-link) {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    #gh-head .gh-head-btn {
+        width: 100%;
+        font-size: 1.8rem;
+        text-transform: none;
+    }
+
+    #gh-head .gh-head-btn:not(.gh-btn) {
+        font-size: 2rem;
+    }
+
+    #gh-main {
+        transition: opacity 0.4s;
+    }
+
+    .is-head-open#gh-head {
+        position: fixed;
+        inset: 0;
+        z-index: 3999999;
+        height: 100%;
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .is-head-open:not(.is-head-brand):not(.is-head-dark):not(.is-head-transparent)#gh-head {
+        background-color: var(--color-white);
+    }
+
+    .is-head-open.is-head-transparent#gh-head,
+    .is-head-open:is(.is-head-transparent, .is-head-brand)#gh-head .gh-head-actions {
+        background-color: var(--ghost-accent-color);
+    }
+
+    .is-head-open.is-head-dark#gh-head,
+    .is-head-open.is-head-dark#gh-head .gh-head-actions {
+        background-color: var(--color-darker-gray);
+    }
+
+    .is-head-open#gh-head .gh-head-menu,
+    .is-head-open#gh-head .gh-head-actions {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .is-head-open#gh-head .nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .is-head-open#gh-head .nav li {
+        opacity: 1;
+        transition: transform 0.2s, opacity 0.2s;
+        transform: translateY(0);
+    }
+
+    .is-head-open#gh-head .gh-head-actions {
+        position: sticky;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: inline-flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        padding: var(--gap) 0 calc(var(--gap) + 8px);
+        background-color: var(--color-white);
+    }
+
+    .is-head-open#gh-head :is(.gh-head-btn, .gh-head-link) {
+        opacity: 1;
+        transition: transform 0.4s, opacity 0.4s;
+        transition-delay: 0.2s;
+        transform: translateY(0);
+    }
+
+    .is-head-open#gh-head .gh-head-link {
+        transition-delay: 0.4s;
+    }
+
+    .is-head-open#gh-main {
+        opacity: 0;
+    }
+
+    /* The base theme hides these from 768px for its desktop header. */
+    #gh-head .gh-head-brand .gh-search {
+        display: flex;
+    }
+
+    .is-head-middle-logo .gh-head-menu {
+        margin-right: 0;
+    }
+}
+
+
+/* --- Header balance -------------------------------------------------------
+   The base theme sizes the columns beside a centred logo by their content,
+   so a busy right-hand side (ES, night, search, sign in, subscribe) pushed
+   the logo off-centre and squeezed the menu into "...". Equal side columns
+   keep it centred; mid widths tighten up; phones centre the logo between
+   two matching icon groups so it never crowds the language switch. */
+
+@media (min-width: 1024px) {
+    .is-head-middle-logo .gh-head-inner {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .is-head-middle-logo .gh-head-actions {
+        justify-content: flex-end;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .is-head-middle-logo .gh-head-inner {
+        column-gap: 24px;
+    }
+
+    .is-head-middle-logo .gh-head-menu {
+        margin-right: 0;
+    }
+
+    .is-head-middle-logo .gh-head-menu .nav {
+        gap: 20px;
+    }
+
+    .is-head-middle-logo .gh-head-actions {
+        gap: 16px;
+    }
+
+    .is-head-middle-logo .gh-head-logo img {
+        max-width: 170px;
+        height: auto;
+    }
+
+    /* Signing in stays one click away in the Subscribe popup. */
+    .is-head-middle-logo .gh-head-members .gh-head-link {
+        display: none;
+    }
+}
+
+@media (max-width: 1023px) {
+    #gh-head .gh-head-brand {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+
+    #gh-head .gh-head-brand-wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        justify-content: center;
+        /* Leaves a clear gap between the logo and the icon groups. */
+        max-width: calc(100% - 212px);
+        transform: translate(-50%, -50%);
+    }
+
+    #gh-head .gh-head-logo img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: 28px;
+    }
+
+    #gh-head .gh-head-brand .gh-lang-toggle {
+        order: -2;
+        margin-right: 0;
+    }
+
+    #gh-head .gh-head-brand .gh-dim-toggle {
+        order: -1;
+        min-width: 44px;
+        min-height: 44px;
+        margin-right: auto;
+    }
+
+    #gh-head .gh-head-brand .gh-search {
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0;
+    }
+}
+
+/* --- Video player: desktop column rail ----------------------------------- */
+
+/* Desktop: the strip of more videos becomes a column on the right, exactly
+   as tall as the video and level with it. The headline sits above the
+   video only, so .gh-vp-main's children join the grid directly. */
+@media (min-width: 1024px) {
+    .gh-vp-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 16px 32px;
+    }
+
+    .gh-vp-main {
+        display: contents;
+    }
+
+    .gh-vp-meta {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .gh-vp-player {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .gh-vp-rail {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .gh-vp-rail-list {
+        position: absolute;
+        inset: 0;
+        flex-direction: column;
+        gap: 14px;
+        padding: 5px 8px 5px 5px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-padding-block: 5px;
+        scroll-snap-type: y proximity;
+    }
+
+    .gh-vp-thumb {
+        flex: 0 0 auto;
+        flex-direction: row;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .gh-vp-thumb-image {
+        flex-shrink: 0;
+        width: 128px;
+    }
+
+    .gh-vp-thumb-title {
+        margin-top: 0;
+        font-size: 1.4rem;
+    }
+
+}
+
+/* Desktop column: the arrows sit centred above and below it and point up
+   and down. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    .gh-vp-rail .gh-vp-arrow {
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .gh-vp-rail .gh-vp-arrow-prev {
+        top: -14px;
+    }
+
+    .gh-vp-rail .gh-vp-arrow-next {
+        bottom: -14px;
+    }
+
+    .gh-vp-rail .gh-vp-arrow svg {
+        transform: rotate(90deg);
+    }
+}
+
+/* Contact page form */
+.gh-contact {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+}
+
+.gh-contact-row {
+    display: grid;
+    gap: 1.6rem;
+}
+
+@media (min-width: 640px) {
+    .gh-contact-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.gh-contact-field {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.gh-contact-field label {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.gh-contact-field :is(input, textarea) {
+    width: 100%;
+    padding: 1.2rem 1.4rem;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 6px;
+}
+
+.gh-contact-field :is(input, textarea):focus-visible {
+    outline: 2px solid var(--ghost-accent-color);
+    outline-offset: 1px;
+}
+
+.gh-contact-field textarea {
+    resize: vertical;
+}
+
+/* Honeypot: invisible to people, present for bots. */
+.gh-contact-trap {
+    position: absolute;
+    left: -9999px;
+    height: 0;
+    overflow: hidden;
+}
+
+.gh-contact-submit {
+    justify-self: start;
+}
+
+.gh-contact-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.gh-contact-status {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.gh-contact-status.is-error {
+    color: #d64545;
+}
+
+.gh-contact-private {
+    margin-top: 0;
+}
+
+.gh-contact-heading {
+    margin: 4.8rem 0 0;
+    padding-top: 3.2rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.gh-contact-private h2 {
+    margin: 0 0 0.8rem;
+}
+
+.gh-contact-private p {
+    margin: 0;
+}
+
+.gh-contact-private-list {
+    display: grid;
+    gap: 1.6rem;
+    margin: 2.4rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gh-contact-private-list li {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+.gh-contact-private-note {
+    font-size: 1.4rem;
+    opacity: 0.75;
+}
+
+.gh-contact-private code {
+    font-size: 1.3rem;
+    word-break: break-word;
+}
+
+/* Footer: social networks as icons */
+.gh-foot-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+}
+
+.gh-foot-social svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.gh-foot-social:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.gh-foot-menu .nav {
+    align-items: center;
+}
+
+/* --- Hover, focus and pointer feedback ------------------------------------ */
+
+/* Anything clickable shows the hand cursor. */
+:where(a[href], button, [role="button"], summary, label[for], select, input[type="submit"]):not(:disabled) {
+    cursor: pointer;
+}
+
+/* Post list: the image, the title and "Visit Page" are separate links; the
+   excerpt and meta text are plain text. Each one reacts on its own hover. */
+.gh-list-item-image-link {
+    display: block;
+    inset: 0;
+    position: absolute;
+}
+
+.gh-list-item-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.gh-list-item-link:focus-visible {
+    border-radius: 4px;
+    outline: 3px solid var(--ghost-accent-color);
+    outline-offset: 4px;
+}
+
+.gh-list-item-image {
+    overflow: hidden;
+}
+
+.gh-list-item-image img {
+    transition: transform 0.35s ease;
+}
+
+.gh-list-item-image-link:hover img {
+    transform: scale(1.03);
+}
+
+.gh-list-item-title a {
+    transition: color 0.15s;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+}
+
+.gh-list-item-title a:hover {
+    color: var(--ghost-accent-color);
+    text-decoration-color: currentColor;
+}
+
+.gh-visit-pill {
+    text-decoration: none;
+    transition: filter 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.gh-visit-pill:hover {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ghost-accent-color) 30%, transparent);
+    filter: brightness(0.88);
+    transform: translateY(-1px);
+}
+
+.gh-visit-pill:active {
+    transform: translateY(0);
+}
+
+.gh-visit-pill:focus-visible {
+    outline: 3px solid var(--ghost-accent-color);
+    outline-offset: 3px;
+}
+
+/* Text links react too. */
+.gh-vp-visit-link {
+    text-decoration: underline transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.15s;
+}
+
+.gh-vp-visit-link:hover,
+.gh-vp-visit-link:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.gh-contact-private a:hover,
+.gh-content a:hover {
+    text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gh-list-item-image img,
+    .gh-visit-pill {
+        transition: none;
+    }
+
+    .gh-list-item-image-link:hover img,
+    .gh-visit-pill:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   Homepage banner (partials/components/video-banner.hbs,
+   assets/js/lib/video-banner.js). Always dark, in day and night mode:
+   phones get the picture on top and the text under it; from 768px the text
+   sits on the picture over a darkened left side and bottom edge. From
+   1024px the banner also slides up under the sticky header, which stays
+   transparent while it's over the picture.
+   ========================================================================== */
+
+.gl-banner {
+    --gl-banner-text: #f5f1e8;
+    --gl-banner-soft: #d6dbe6;
+    --gl-banner-fill: rgba(245, 241, 232, 0.14);
+    --gl-banner-fill-hover: rgba(245, 241, 232, 0.24);
+
+    background-color: var(--gl-night);
+    color: var(--gl-banner-text);
+    position: relative;
+}
+
+.gl-banner + .gh-list {
+    margin-top: var(--gh-section-gap);
+}
+
+.gl-banner-media {
+    aspect-ratio: 16 / 9;
+    isolation: isolate; /* keeps the picture layers' z-index under the text */
+    position: relative;
+}
+
+/* Two layers: the next video's picture fades in over the current one. */
+.gl-banner-bg {
+    display: block;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+    position: absolute;
+    transition: opacity 0s linear 0.8s; /* the old picture goes once the new one is in */
+    width: 100%;
+    z-index: 0;
+}
+
+.gl-banner-bg.is-active {
+    opacity: 1;
+    transition: opacity 0.8s ease;
+    z-index: 1;
+}
+
+/* Phones: only the bottom edge fades into the text block below. */
+.gl-banner-shade {
+    background: linear-gradient(0deg, var(--gl-night) 0%, rgba(14, 24, 48, 0) 34%);
+    inset: 0;
+    position: absolute;
+    z-index: 2;
+}
+
+.gl-banner-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 0 auto;
+    max-width: var(--container-width, 1200px);
+    padding: 8px var(--gap) 32px;
+}
+
+.gl-banner-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+    transition: opacity 0.25s ease;
+}
+
+.gl-banner-copy.is-fading {
+    opacity: 0;
+}
+
+/* A wide logo, up to about the width of the title. */
+.gl-banner-logo {
+    align-self: flex-start;
+    height: auto;
+    margin-bottom: 4px;
+    max-height: 88px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left bottom;
+    width: auto;
+}
+
+.gl-banner-title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    color: var(--gl-banner-text);
+    display: -webkit-box;
+    font-family: var(--gh-font-heading, var(--font-sans));
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0;
+    overflow: hidden;
+    text-wrap: balance;
+}
+
+.gl-banner-excerpt {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    color: var(--gl-banner-soft);
+    display: -webkit-box;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 34em;
+    overflow: hidden;
+}
+
+.gl-banner-excerpt:empty {
+    display: none;
+}
+
+.gl-banner-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.gl-banner-watch {
+    align-items: center;
+    background-color: var(--gl-sky);
+    border: 0;
+    border-radius: 100px;
+    color: var(--gl-night);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 1 1 auto;
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: 1.7rem;
+    font-weight: 700;
+    gap: 10px;
+    height: 52px;
+    justify-content: center;
+    padding: 0 28px 0 22px;
+}
+
+.gl-banner-watch:hover {
+    background-color: #86c5ec;
+}
+
+.gl-banner-round {
+    align-items: center;
+    background-color: var(--gl-banner-fill);
+    border: 0;
+    border-radius: 50%;
+    color: var(--gl-banner-text);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    width: 44px;
+}
+
+.gl-banner-round:hover {
+    background-color: var(--gl-banner-fill-hover);
+    color: var(--gl-banner-text);
+    opacity: 1;
+}
+
+.gl-banner-more {
+    align-items: center;
+    background-color: var(--gl-banner-fill);
+    border-radius: 100px;
+    color: var(--gl-banner-text);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-family: var(--gh-font-body, var(--font-sans));
+    font-size: 1.7rem;
+    font-weight: 700;
+    gap: 8px;
+    height: 52px;
+    padding: 0 22px 0 16px;
+    white-space: nowrap;
+}
+
+.gl-banner-more:hover {
+    background-color: var(--gl-banner-fill-hover);
+    color: var(--gl-banner-text);
+    opacity: 1;
+}
+
+.gl-banner-bar .gl-banner-more {
+    font-size: 1.5rem;
+    height: 44px;
+    padding: 0 16px 0 12px;
+}
+
+.gl-banner :is(button, a):focus-visible {
+    outline: 2px solid var(--gl-sky);
+    outline-offset: 3px;
+}
+
+.gl-banner-controls {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.gl-banner-steps {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 6px;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+/* 44px tall to tap; the visible bar is the ::before line. The current one
+   is longer and fills over its 8 seconds. */
+.gl-banner-step {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    flex: 0 0 auto;
+    height: 44px;
+    padding: 0;
+    position: relative;
+    width: 28px; /* a width, not flex-basis: Firefox sizes the row from it */
+}
+
+.gl-banner-step::before {
+    background-color: rgba(245, 241, 232, 0.45);
+    border-radius: 100px;
+    content: "";
+    height: 4px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 20px;
+}
+
+.gl-banner-step[aria-current="true"] {
+    width: 56px;
+}
+
+.gl-banner-step[aria-current="true"]::before {
+    background-color: rgba(245, 241, 232, 0.3);
+}
+
+.gl-banner-step-fill {
+    animation: gl-banner-step linear forwards;
+    background-color: var(--gl-banner-text);
+    border-radius: 100px;
+    height: 4px;
+    left: 0;
+    position: absolute;
+    top: 20px;
+    width: 0;
+}
+
+@keyframes gl-banner-step {
+    to { width: 100%; }
+}
+
+.gl-banner.is-paused .gl-banner-step-fill,
+.gl-banner.is-watching .gl-banner-step-fill {
+    animation-play-state: paused;
+}
+
+.gl-banner-icon-play,
+.gl-banner.is-paused .gl-banner-icon-pause {
+    display: none;
+}
+
+.gl-banner.is-paused .gl-banner-icon-play {
+    display: block;
+}
+
+.gl-banner.is-single .gl-banner-controls {
+    display: none;
+}
+
+/* Watching: the player covers the picture; everything else steps aside
+   except the bar with Close, the title and Details. */
+.gl-banner-player,
+.gl-banner-bar {
+    display: none;
+}
+
+.gl-banner.is-watching .gl-banner-player {
+    background-color: #000;
+    container-type: size;
+    display: grid;
+    inset: 0;
+    place-items: center;
+    position: absolute;
+    z-index: 2;
+}
+
+.gl-banner-player iframe {
+    aspect-ratio: 16 / 9;
+    border: 0;
+    display: block;
+    height: auto;
+    width: min(100cqw, 100cqh * 16 / 9);
+}
+
+.gl-banner.is-watching :is(.gl-banner-media, .gl-banner-inner) {
+    visibility: hidden;
+}
+
+/* Phones: the player takes the picture's place, the bar sits under it. */
+.gl-banner.is-watching .gl-banner-player {
+    bottom: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.gl-banner.is-watching .gl-banner-bar {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    padding: 12px var(--gap);
+    position: relative;
+    z-index: 3;
+}
+
+.gl-banner.is-watching .gl-banner-inner {
+    display: none;
+}
+
+.gl-banner-bar-title {
+    flex: 1 1 auto;
+    font-family: var(--gh-font-heading, var(--font-sans));
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    /* 16:9 of the window width, at most 92% of its height, at least 560px.
+       A height, not aspect-ratio: with aspect-ratio the height limit would
+       also narrow the banner on wide windows. */
+    .gl-banner {
+        height: clamp(560px, 56.25vw, 92vh);
+        overflow: hidden;
+    }
+
+    .gl-banner-media {
+        aspect-ratio: auto;
+        inset: 0;
+        position: absolute;
+    }
+
+    .gl-banner-shade {
+        background:
+            linear-gradient(0deg, var(--gl-night) 0%, rgba(14, 24, 48, 0.85) 22%, rgba(14, 24, 48, 0) 50%),
+            linear-gradient(90deg, rgba(14, 24, 48, 0.94) 0%, rgba(14, 24, 48, 0.78) 34%, rgba(14, 24, 48, 0) 66%);
+    }
+
+    /* Text, then the controls under it; side by side from 1200px. */
+    .gl-banner-inner {
+        align-items: flex-start;
+        bottom: 0;
+        gap: 24px;
+        left: 0;
+        margin: 0 auto;
+        padding: 0 var(--gap) 56px;
+        position: absolute;
+        right: 0;
+    }
+
+    .gl-banner-logo {
+        max-height: 140px;
+        max-width: 560px;
+    }
+
+    .gl-banner-title {
+        font-size: clamp(3.6rem, 2.4vw + 1.2rem, 4.8rem);
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+    }
+
+    .gl-banner-excerpt {
+        font-size: 1.8rem;
+    }
+
+    .gl-banner-watch {
+        flex: 0 0 auto;
+    }
+
+    .gl-banner-controls {
+        flex-shrink: 0;
+    }
+
+    .gl-banner-steps {
+        flex: 0 0 auto;
+    }
+
+    .gl-banner.is-watching .gl-banner-player {
+        aspect-ratio: auto;
+        bottom: 0;
+    }
+
+    .gl-banner.is-watching .gl-banner-bar {
+        background: linear-gradient(180deg, rgba(14, 24, 48, 0.8) 0%, rgba(14, 24, 48, 0) 100%);
+        left: 0;
+        padding: 24px var(--gap) 48px;
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+
+    .gl-banner.is-watching .gl-banner-bar-title {
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .gl-banner-inner {
+        align-items: flex-end;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .gl-banner-controls {
+        margin-bottom: 4px;
+    }
+}
+
+/* Desktop: the banner runs up under the sticky header, which stays
+   transparent with light text while it's over the picture. video-banner.js
+   sets --gl-head-h and .is-head-over-banner. */
+@media (min-width: 1024px) {
+    :root.has-banner .gl-banner {
+        margin-top: calc(-1 * var(--gl-head-h, 0px));
+    }
+
+    :root.has-banner .gl-banner-inner {
+        max-width: var(--container-width, 1200px);
+    }
+
+    :root.is-head-over-banner #gh-head {
+        background-color: transparent;
+    }
+
+    /* While a video plays, the player and its bar start below the header. */
+    :root.has-banner .gl-banner.is-watching :is(.gl-banner-player, .gl-banner-bar) {
+        top: var(--gl-head-h, 0px);
+    }
+
+    :root.is-head-over-banner #gh-head :is(.gh-head-menu a, .gh-head-link, .gh-search, .gh-dim-toggle, .gh-lang-toggle) {
+        color: #f5f1e8;
+    }
+
+    :root.is-head-over-banner #gh-head .gh-lang-toggle {
+        border-color: rgba(245, 241, 232, 0.5);
+    }
+
+    /* Keeps the header's links readable over a bright picture. */
+    :root.is-head-over-banner .gl-banner-media::before {
+        background: linear-gradient(180deg, rgba(14, 24, 48, 0.7) 0%, rgba(14, 24, 48, 0) 100%);
+        content: "";
+        height: 160px;
+        left: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 3;
+    }
+}
+
+/* The banner's image cards ("banner", "logo") are for the homepage only. */
+.gh-content .kg-image-card:has(img[alt="banner" i], img[alt="logo" i]) {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gl-banner-bg,
+    .gl-banner-copy {
+        transition: none;
+    }
+}
+
+/* ---- Static site (Netlify) additions ---------------------------------- */
+
+/* Post video: the Bunny embed at the top of each post, 16:9 across the
+   wide column (was Ghost code injection on the old site). */
+.gh-content > .gl-video {
+    grid-column: wide;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.gl-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Share is a button now (Web Share / copy link), styled like the old link. */
+.gh-button-share {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 1.8rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Email signup (off until a newsletter service is connected). */
+.gl-signup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+    margin-top: 24px;
+}
+
+.gl-signup-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.gl-signup-input {
+    flex: 1 1 240px;
+    min-height: 48px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 1.6rem;
+    color: inherit;
+    background: var(--background-color);
+    border: 1px solid var(--color-light-gray, rgba(0, 0, 0, 0.2));
+    border-radius: 6px;
+}
+
+.gl-signup-submit {
+    min-height: 48px;
+}

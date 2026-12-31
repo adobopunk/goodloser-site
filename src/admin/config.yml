@@ -1,0 +1,182 @@
+# Decap CMS settings for goodloser.me/admin/.
+# Saving in the editor commits to the GitHub repo; Netlify rebuilds the site.
+# Sign-in goes through GitHub (see README: "Editor sign-in").
+
+backend:
+  name: github
+  repo: adobopunk/goodloser-site
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} \"{{slug}}\""
+    update: "Edit {{collection}} \"{{slug}}\""
+    delete: "Delete {{collection}} \"{{slug}}\""
+    uploadMedia: "Upload \"{{path}}\""
+    deleteMedia: "Delete \"{{path}}\""
+
+# `npx decap-server` in the repo lets /admin/ edit local files during
+# `npm run dev`, without signing in.
+local_backend: true
+
+site_url: https://www.goodloser.me
+display_url: https://www.goodloser.me
+logo_url: /assets/images/logo.png
+
+media_folder: src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts_en
+    label: Posts (English)
+    label_singular: English post
+    folder: src/posts/en
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date | date('YYYY-MM-DD')}})"
+    sortable_fields: ["date", "title"]
+    preview_path: "{{slug}}/"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime }
+      - label: Bunny video
+        name: video
+        widget: string
+        required: false
+        hint: "The embed address from Bunny Stream, e.g. https://player.mediadelivery.net/embed/649338/<video id>. Shows at the top of the post and in the playlists."
+      - label: Categories
+        name: tags
+        widget: relation
+        collection: settings
+        file: categories
+        search_fields: ["categories.*.name"]
+        display_fields: ["categories.*.name"]
+        value_field: "categories.*.slug"
+        multiple: true
+        required: false
+        hint: "The first one is shown above the title and links to its category page."
+      - label: Featured
+        name: featured
+        widget: boolean
+        default: false
+        required: false
+        hint: "Show in the homepage banner (the four newest featured videos)."
+      - { label: Thumbnail image, name: feature_image, widget: image, required: false, hint: "16:9. Used in lists, playlists and link previews." }
+      - { label: Thumbnail description, name: feature_image_alt, widget: string, required: false, hint: "What the image shows, for screen readers." }
+      - { label: Banner background, name: banner_image, widget: image, required: false, hint: "Homepage banner background, 1920 x 1080. Uses the thumbnail when empty." }
+      - { label: Banner logo, name: logo_image, widget: image, required: false, hint: "Wide transparent PNG shown above the title in the homepage banner." }
+      - { label: Summary, name: excerpt, widget: text, required: false, hint: "Shown under the title. Lists use the first 70 words of the post when empty." }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false, hint: "Drafts are saved but not published." }
+      - { label: Search title, name: meta_title, widget: string, required: false }
+      - { label: Search description, name: meta_description, widget: text, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: posts_es
+    label: Posts (Spanish)
+    label_singular: Spanish post
+    folder: src/posts/es
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date | date('YYYY-MM-DD')}})"
+    sortable_fields: ["date", "title"]
+    preview_path: "es/{{slug}}/"
+    fields:
+      - label: English version
+        name: translation_of
+        widget: relation
+        collection: posts_en
+        search_fields: ["title"]
+        display_fields: ["title"]
+        value_field: "{{slug}}"
+        required: false
+        hint: "The English post this translates. Links the two for the EN/ES switch and puts this post's title and text in the Spanish video players."
+      - { label: Language, name: lang, widget: hidden, default: es }
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime }
+      - label: Bunny video
+        name: video
+        widget: string
+        required: false
+        hint: "The embed address from Bunny Stream, e.g. https://player.mediadelivery.net/embed/649338/<video id>. Shows at the top of the post and in the playlists."
+      - label: Categories
+        name: tags
+        widget: relation
+        collection: settings
+        file: categories
+        search_fields: ["categories.*.name"]
+        display_fields: ["categories.*.name"]
+        value_field: "categories.*.slug"
+        multiple: true
+        required: false
+        hint: "The first one is shown above the title and links to its category page."
+      - { label: Thumbnail image, name: feature_image, widget: image, required: false, hint: "16:9. Used in lists, playlists and link previews." }
+      - { label: Thumbnail description, name: feature_image_alt, widget: string, required: false, hint: "What the image shows, for screen readers." }
+      - { label: Summary, name: excerpt, widget: text, required: false, hint: "Shown under the title. Lists use the first 70 words of the post when empty." }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false, hint: "Drafts are saved but not published." }
+      - { label: Search title, name: meta_title, widget: string, required: false }
+      - { label: Search description, name: meta_description, widget: text, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: pages
+    label: Pages
+    files:
+      - { label: About, name: about, file: src/pages/about.md, fields: [ { label: Title, name: title, widget: string }, { label: Body, name: body, widget: markdown } ] }
+      - { label: About (Spanish), name: about-es, file: src/pages/about-es.md, fields: [ { label: Title, name: title, widget: string }, { label: Language, name: lang, widget: hidden, default: es }, { label: English version, name: translation_of, widget: hidden, default: about }, { label: Body, name: body, widget: markdown } ] }
+      - { label: Contact, name: contact, file: src/pages/contact.md, fields: [ { label: Layout, name: layout, widget: hidden, default: contact.njk }, { label: Title, name: title, widget: string }, { label: Text above the form, name: body, widget: markdown } ] }
+      - { label: Contact (Spanish), name: contact-es, file: src/pages/contact-es.md, fields: [ { label: Layout, name: layout, widget: hidden, default: contact.njk }, { label: Title, name: title, widget: string }, { label: Language, name: lang, widget: hidden, default: es }, { label: English version, name: translation_of, widget: hidden, default: contact }, { label: Text above the form, name: body, widget: markdown } ] }
+
+  - name: settings
+    label: Settings
+    editor: { preview: false }
+    files:
+      - label: Site
+        name: site
+        file: src/_data/site.json
+        fields:
+          - { label: Site name, name: title, widget: string }
+          - { label: Address, name: url, widget: hidden }
+          - { label: Description, name: description, widget: text, hint: "For search results and link previews." }
+          - { label: Description (Spanish), name: description_es, widget: text }
+          - { label: Footer name, name: footer_text, widget: string, hint: "Shown as \"<name> © <year>\"." }
+          - { label: Contact email, name: contact_email, widget: string, hint: "Offered when the contact form can't send." }
+          - { label: Signal link, name: signal_url, widget: string }
+          - { label: Proton Mail address, name: proton_email, widget: string }
+          - { label: PGP fingerprint, name: pgp_fingerprint, widget: string }
+          - label: Email signup
+            name: signup
+            widget: object
+            fields:
+              - { label: Show the signup box, name: enabled, widget: boolean, required: false }
+              - { label: Form address, name: form_action, widget: string, required: false, hint: "The newsletter service's embed form URL, e.g. https://buttondown.com/api/emails/embed-subscribe/<username>." }
+              - { label: Text, name: text, widget: string }
+              - { label: Text (Spanish), name: text_es, widget: string }
+          - label: Menu
+            name: navigation
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Label (Spanish), name: label_es, widget: string, required: false }
+              - { label: Link, name: url, widget: string }
+              - { label: Link (Spanish), name: url_es, widget: string, required: false }
+          - label: Social links (footer)
+            name: social
+            widget: list
+            fields:
+              - { label: Network, name: network, widget: select, options: [bluesky, facebook, instagram, linkedin, mastodon, threads, tiktok, twitter, youtube] }
+              - { label: Name, name: label, widget: string }
+              - { label: Link, name: url, widget: string }
+      - label: Categories
+        name: categories
+        file: src/_data/taxonomy.json
+        fields:
+          - label: Categories
+            name: categories
+            widget: list
+            hint: "Each category gets a page at /tag/<slug>/ and /es/tag/<slug>/ with its own video player. Changing a slug changes those addresses."
+            fields:
+              - { label: Slug, name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and hyphens"] }
+              - { label: Name, name: name, widget: string }
+              - { label: Name (Spanish), name: name_es, widget: string }
+              - { label: Description, name: description, widget: text, required: false }

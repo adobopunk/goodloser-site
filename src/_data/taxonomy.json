@@ -1,0 +1,34 @@
+{
+  "categories": [
+    {
+      "slug": "culture",
+      "name": "Culture",
+      "name_es": "Cultura",
+      "description": ""
+    },
+    {
+      "slug": "interview",
+      "name": "Interview",
+      "name_es": "Entrevista",
+      "description": ""
+    },
+    {
+      "slug": "labor",
+      "name": "Labor",
+      "name_es": "Trabajo",
+      "description": ""
+    },
+    {
+      "slug": "music",
+      "name": "Music",
+      "name_es": "Música",
+      "description": ""
+    },
+    {
+      "slug": "politics",
+      "name": "Politics",
+      "name_es": "Política",
+      "description": ""
+    }
+  ]
+}

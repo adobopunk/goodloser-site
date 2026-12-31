@@ -1,0 +1,34 @@
+---
+pagination:
+  data: feeds
+  size: 1
+  alias: feed
+permalink: "{{ feed.path }}index.xml"
+eleventyExcludeFromCollections: true
+---
+{%- set posts = collections.postsEs if feed.lang == "es" else collections.postsEn -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+    <title>{{ site.title | xmlEscape }}</title>
+    <link>{{ site.url }}{{ feed.home }}</link>
+    <description>{{ (site.description_es if feed.lang == "es" else site.description) | xmlEscape }}</description>
+    <language>{{ feed.lang }}</language>
+    <atom:link href="{{ site.url }}{{ feed.path }}" rel="self" type="application/rss+xml"/>
+    {%- if posts.length %}
+    <lastBuildDate>{{ posts[0].date | rssDate }}</lastBuildDate>
+    {%- endif %}
+    {%- for post in posts.slice(0, 20) %}
+    <item>
+        <title>{{ post.data.title | xmlEscape }}</title>
+        <link>{{ site.url }}{{ post.url }}</link>
+        <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
+        <pubDate>{{ post.date | rssDate }}</pubDate>
+        <description>{{ post | excerpt(60) | xmlEscape }}</description>
+        {%- if post.data.feature_image %}
+        <media:content url="{{ site.url }}{{ post.data.feature_image }}" medium="image"/>
+        {%- endif %}
+    </item>
+    {%- endfor %}
+</channel>
+</rss>

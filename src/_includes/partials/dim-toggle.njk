@@ -1,0 +1,11 @@
+{#- Night mode switch. State lives on <html> (.is-dim) and is restored
+    before first paint by the inline script in layouts/base.njk. -#}
+<button class="gh-dim-toggle gh-icon-btn" type="button" aria-pressed="false" aria-label="Dim the lights" title="Dim the lights" data-dim-toggle>
+    <svg class="gh-dim-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg class="gh-dim-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+</button>

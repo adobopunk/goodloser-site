@@ -1,0 +1,26 @@
+---
+layout: base.njk
+body_class: home-template
+alt_en: /
+alt_es: /es/
+pagination:
+  data: collections.postsEn
+  size: 12
+  alias: posts
+permalink: "{% if pagination.pageNumber == 0 %}/{% else %}/page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+eleventyComputed:
+  title: "{% if pagination.pageNumber > 0 %}Page {{ pagination.pageNumber + 1 }}{% endif %}"
+---
+{%- if pagination.href.next %}<link rel="next" href="{{ pagination.href.next }}">{% endif %}
+<main class="gh-main">
+    {%- if pagination.pageNumber == 0 %}
+    {% include "partials/video-banner.njk" %}
+    {%- endif %}
+
+    {#- One chronological feed across every category. Older pages come in
+        through the Load more button. #}
+    {%- set paged = true %}
+    {% include "partials/list.njk" %}
+
+    {% include "partials/signup.njk" %}
+</main>

@@ -1,0 +1,28 @@
+{#- Private ways to reach us: Signal and Proton Mail with our PGP key
+    (assets/keys/goodloser.asc). Addresses and fingerprint are in
+    src/_data/site.json. -#}
+<section class="gh-contact-private">
+    <p data-es="El formulario de abajo envía un correo normal. La información delicada puede enviarse de forma segura por Signal o con correo cifrado de extremo a extremo.">The form below sends ordinary email. Sensitive information can be submitted to us securely via Signal or with end-to-end encrypted email.</p>
+    <ul class="gh-contact-private-list">
+        {%- if site.signal_url %}
+        <li>
+            <strong>Signal</strong>
+            <a href="{{ site.signal_url }}" rel="noopener" data-es="Escríbenos por Signal">Message us on Signal</a>
+        </li>
+        {%- endif %}
+        {%- if site.proton_email %}
+        <li>
+            <strong>Proton Mail</strong>
+            <a href="mailto:{{ site.proton_email }}">{{ site.proton_email }}</a>
+            <span class="gh-contact-private-note" data-es="Cifrado de extremo a extremo entre cuentas de Proton.">End-to-end encrypted between Proton accounts.</span>
+        </li>
+        <li>
+            <strong data-es="Clave PGP">PGP key</strong>
+            <a href="/assets/keys/goodloser.asc" download="goodloser.asc" data-es="Descargar clave pública">Download public key</a>
+            {%- if site.pgp_fingerprint %}
+            <span class="gh-contact-private-note"><span data-es="Huella:">Fingerprint:</span> <code>{{ site.pgp_fingerprint }}</code></span>
+            {%- endif %}
+        </li>
+        {%- endif %}
+    </ul>
+</section>

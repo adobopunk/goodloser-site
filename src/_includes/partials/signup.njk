@@ -1,0 +1,19 @@
+{#- Email signup. Off until a newsletter service is chosen: set
+    site.signup.enabled and site.signup.form_action (the service's embed
+    form URL) in src/_data/site.json, or under Settings in /admin/. The
+    hidden "tag" field marks Spanish signups (Buttondown reads it; other
+    services may name the field differently). -#}
+{%- if site.signup.enabled and site.signup.form_action -%}
+{%- set isEs = lang == "es" -%}
+<section class="gh-cta gh-outer">
+    <div class="gh-cta-inner gh-inner">
+        <h2 class="gh-cta-title">{{ site.signup.text_es if isEs else site.signup.text }}</h2>
+        <form class="gl-signup" action="{{ site.signup.form_action }}" method="post" target="_blank">
+            <label class="gl-signup-label" for="gl-signup-email">{{ "Correo electrónico" if isEs else "Email" }}</label>
+            <input id="gl-signup-email" class="gl-signup-input" type="email" name="email" autocomplete="email" required placeholder="{{ 'tu@correo.com' if isEs else 'you@example.com' }}">
+            <input type="hidden" name="tag" value="{{ 'es' if isEs else 'en' }}">
+            <button class="gh-btn gh-primary-btn gl-signup-submit" type="submit">{{ "Suscribirse" if isEs else "Subscribe" }}</button>
+        </form>
+    </div>
+</section>
+{%- endif -%}
