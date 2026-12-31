@@ -1,9 +1,10 @@
 ---
 title: "“We Don’t Have a Say”: Families Fear Impact of Proposed Data Center"
-date: "2026-12-04T20:30:59.000+00:00"
+date: 2026-12-04T20:30:59.000+00:00
+video: https://player.mediadelivery.net/embed/649338/a5a038dd-7e9a-4626-82c8-749b6fb83813
 featured: true
-video: "https://player.mediadelivery.net/embed/649338/a5a038dd-7e9a-4626-82c8-749b6fb83813"
-feature_image: "/images/2026/12/Data-Centers-1.00_00_53_13.Still006.jpg"
+feature_image: /images/2026/12/Data-Centers-1.00_00_53_13.Still006.jpg
+banner_image: /images/uploads/data-centers-1.00_04_01_19.still006.jpg
 ---
 
 In Benton City, WA, Kim Hirsch stood in her backyard, looking at graveyard markers of her family pets. "This is where we plan to die, and leave the property to our kids," she told us. Now she feels that inheritance is threatened by Amazon.
