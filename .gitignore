@@ -4,3 +4,4 @@ _site/
 _export/
 .DS_Store
 .claude/settings.local.json
+CLAUDE.local.md
